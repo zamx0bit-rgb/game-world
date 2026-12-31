@@ -18,12 +18,12 @@
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        bg: '#0c0f13',
-                        surface: '#141920',
-                        surfaceHover: '#1b222c',
-                        border: '#252d3a',
-                        textMain: '#edf2f7',
-                        textMuted: '#8a96a6',
+                        bg: '#0b0e12',
+                        surface: '#131820',
+                        surfaceHover: '#1a212b',
+                        border: '#222a36',
+                        textMain: '#e8eef5',
+                        textMuted: '#8b96a8',
                         accent: '#22c55e',
                         accentDark: '#16a34a',
                         amber: '#f59e0b',
@@ -33,36 +33,44 @@
         }
     </script>
     <style>
-        body { background-color: #0c0f13; color: #edf2f7; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+        body {
+            background-color: #0b0e12;
+            color: #e8eef5;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
         h1, h2, h3, .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
         .mono-data { font-family: 'JetBrains Mono', monospace; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .poster-scrim { background: linear-gradient(180deg, rgba(12,15,19,0.88) 0%, rgba(12,15,19,0.06) 45%, rgba(12,15,19,0.96) 100%); }
-        .hero-glow {
-            background:
-                radial-gradient(circle at 12% 18%, rgba(34, 197, 94, 0.16), transparent 52%),
-                radial-gradient(circle at 88% 30%, rgba(245, 158, 11, 0.10), transparent 45%);
+
+        .poster-scrim {
+            background: linear-gradient(180deg, rgba(11,14,18,0.75) 0%, rgba(11,14,18,0.05) 42%, rgba(11,14,18,0.92) 100%);
         }
-        .atm-android { background: linear-gradient(135deg, rgba(34,197,94,0.18), rgba(20,25,32,0.95)); }
-        .atm-pc { background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(20,25,32,0.95)); }
-        .atm-ports { background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(20,25,32,0.95)); }
-        .atm-emu { background: linear-gradient(135deg, rgba(168,85,247,0.16), rgba(20,25,32,0.95)); }
+
+        /* Acentos discretos por plataforma */
+        .atm-android { background: linear-gradient(160deg, rgba(34,197,94,0.12), rgba(19,24,32,0.97)); }
+        .atm-pc { background: linear-gradient(160deg, rgba(56,189,248,0.11), rgba(19,24,32,0.97)); }
+        .atm-ports { background: linear-gradient(160deg, rgba(245,158,11,0.12), rgba(19,24,32,0.97)); }
+        .atm-emu { background: linear-gradient(160deg, rgba(168,85,247,0.11), rgba(19,24,32,0.97)); }
 
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
         @keyframes modalPop {
-            from { opacity: 0; transform: translateY(8px) scale(0.985); }
+            from { opacity: 0; transform: translateY(6px) scale(0.985); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .anim-rise { animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
-        .modal-pop { animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
-        .card-lift { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease; }
-        .card-lift:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.65); }
-        .btn-press { transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease; }
-        .btn-press:active { transform: scale(0.97); }
+        .anim-rise { animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .modal-pop { animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .card-lift {
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .card-lift:hover { transform: translateY(-2px); border-color: #2e3848; }
+        .btn-press { transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease; }
+        .btn-press:active { transform: scale(0.98); }
+
         @media (prefers-reduced-motion: reduce) {
             .anim-rise, .modal-pop { animation: none; }
             .card-lift, .btn-press { transition: none; }
@@ -73,85 +81,96 @@
 <body class="min-h-screen flex flex-col">
     <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-    <header class="sticky top-0 z-40 bg-bg/95 backdrop-blur border-b border-border">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-            <a href="#inicio" class="flex items-center gap-2.5 font-display font-bold text-lg tracking-tight text-textMain hover:text-white transition-colors shrink-0">
+    <!-- HEADER MINIMALISTA -->
+    <header class="sticky top-0 z-40 bg-bg/95 backdrop-blur-md border-b border-border">
+        <div class="max-w-6xl mx-auto px-4 h-14 flex items-center gap-3">
+            <a href="#inicio" class="flex items-center gap-2.5 font-display font-bold text-[15px] tracking-tight text-textMain hover:text-white transition-colors shrink-0">
                 <img
                     src="https://github.com/zamx0bit-rgb/game-world/blob/main/b0057013-704d-4664-82da-13b1db701b17.jpg?raw=true"
                     alt="Logo GAME WORLD"
-                    class="w-9 h-9 rounded-md object-cover border border-border shrink-0"
+                    class="w-8 h-8 rounded object-cover border border-border shrink-0"
                     onerror="this.style.display='none'"
                 >
-                <span>GAME WORLD</span>
+                <span class="hidden sm:inline">GAME WORLD</span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-5 text-sm text-textMuted">
-                <a href="#top-juegos" class="hover:text-textMain transition-colors">Top</a>
-                <div class="relative group">
-                    <button type="button" class="hover:text-textMain transition-colors flex items-center gap-1 py-2">
-                        <span>Categorías</span>
-                        <span class="text-xs opacity-70">▾</span>
-                    </button>
-                    <div class="hidden group-hover:block focus-within:block absolute left-0 top-full w-56 bg-surface border border-border rounded-md shadow-2xl py-1.5 z-50">
-                        <button data-nav-cat="Todos" type="button" class="w-full text-left px-3.5 py-2 text-xs text-textMuted hover:bg-surfaceHover hover:text-textMain">Todos</button>
-                        <button data-nav-cat="Android" type="button" class="w-full text-left px-3.5 py-2 text-xs text-textMuted hover:bg-surfaceHover hover:text-textMain">Android · Géneros</button>
-                        <button data-nav-cat="PC" type="button" class="w-full text-left px-3.5 py-2 text-xs text-textMuted hover:bg-surfaceHover hover:text-textMain">PC · Géneros</button>
-                        <button data-nav-cat="Ports" type="button" class="w-full text-left px-3.5 py-2 text-xs text-textMuted hover:bg-surfaceHover hover:text-textMain">Ports · Géneros</button>
-                        <button data-nav-cat="Emuladores" type="button" class="w-full text-left px-3.5 py-2 text-xs text-textMuted hover:bg-surfaceHover hover:text-textMain">Emuladores · PPSSPP, Dolphin…</button>
-                    </div>
-                </div>
-                <a href="#catalogo" class="hover:text-textMain transition-colors">Catálogo</a>
-                <a href="#comunidad-aportes" class="hover:text-textMain transition-colors">Comunidad</a>
-                <a href="#pedir" class="hover:text-textMain transition-colors">Pedir</a>
-                <a href="#apoyar" class="hover:text-textMain transition-colors">Recargas</a>
-                <button id="btn-nav-auth" type="button" class="hover:text-textMain transition-colors flex items-center gap-1.5">
+            <!-- Buscador -->
+            <div class="flex-1 max-w-xs mx-auto hidden sm:block">
+                <input id="search-input" type="text" placeholder="Buscar título o género…"
+                    class="w-full bg-surface border border-border rounded-md px-3 py-1.5 text-sm text-textMain placeholder-textMuted focus:outline-none focus:border-accent/70 transition-colors">
+            </div>
+
+            <!-- Filtros de plataforma (acentos discretos) -->
+            <div class="hidden md:flex items-center gap-1">
+                <button data-nav-cat="Todos" type="button" class="px-2.5 py-1 text-[11px] mono-data rounded border border-border text-textMuted hover:text-textMain hover:border-border transition-colors">Todos</button>
+                <button data-nav-cat="Android" type="button" class="px-2.5 py-1 text-[11px] mono-data rounded border border-border text-textMuted hover:text-accent hover:border-accent/40 transition-colors">Android</button>
+                <button data-nav-cat="PC" type="button" class="px-2.5 py-1 text-[11px] mono-data rounded border border-border text-textMuted hover:text-sky-300 hover:border-sky-400/40 transition-colors">PC</button>
+                <button data-nav-cat="Ports" type="button" class="px-2.5 py-1 text-[11px] mono-data rounded border border-border text-textMuted hover:text-amber hover:border-amber/40 transition-colors">Ports</button>
+                <button data-nav-cat="Emuladores" type="button" class="px-2.5 py-1 text-[11px] mono-data rounded border border-border text-textMuted hover:text-purple-300 hover:border-purple-400/40 transition-colors">Emuladores</button>
+            </div>
+
+            <div class="flex items-center gap-2 ml-auto">
+                <button id="btn-open-upload-window" type="button"
+                    class="hidden sm:inline-flex px-3 py-1.5 text-xs font-semibold bg-accent/10 hover:bg-accent/20 border border-accent/40 rounded text-accent btn-press">
+                    Subir
+                </button>
+                <button id="btn-nav-auth" type="button"
+                    class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-textMuted hover:text-textMain border border-transparent hover:border-border rounded transition-colors">
                     <span id="auth-status-dot" class="w-1.5 h-1.5 rounded-full bg-textMuted shrink-0"></span>
                     <span id="auth-nav-label">Cuenta</span>
                 </button>
-            </nav>
-
-            <div class="flex items-center gap-2">
-                <button id="btn-open-upload-window" type="button" class="px-3.5 py-1.5 text-xs font-semibold bg-accent/15 hover:bg-accent/25 border border-accent/50 rounded text-accent btn-press shrink-0">
-                    Subir juegos
-                </button>
-                <button id="btn-mobile-menu" type="button" class="md:hidden p-2 text-textMuted hover:text-textMain rounded border border-transparent hover:border-border btn-press" aria-label="Abrir menú">
+                <button id="btn-mobile-menu" type="button" class="md:hidden p-1.5 text-textMuted hover:text-textMain rounded border border-transparent hover:border-border btn-press" aria-label="Menú">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
                 </button>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-surface px-4 py-3 flex flex-col gap-3 text-sm">
-            <a href="#top-juegos" class="mobile-nav-link text-textMuted hover:text-textMain py-1">Top</a>
-            <a href="#catalogo" class="mobile-nav-link text-textMuted hover:text-textMain py-1">Catálogo</a>
-            <a href="#comunidad-aportes" class="mobile-nav-link text-textMuted hover:text-textMain py-1">Comunidad</a>
-            <a href="#pedir" class="mobile-nav-link text-textMuted hover:text-textMain py-1">Pedir</a>
-            <a href="#apoyar" class="mobile-nav-link text-textMuted hover:text-textMain py-1">Recargas</a>
-            <button id="btn-mobile-auth" type="button" class="text-left text-textMuted hover:text-textMain py-1">Cuenta / Panel</button>
-            <a href="#sobre" class="mobile-nav-link text-textMuted hover:text-textMain py-1">Contacto</a>
+
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-surface px-4 py-3 space-y-1 text-sm">
+            <div class="sm:hidden mb-2">
+                <input id="search-input-mobile" type="text" placeholder="Buscar…"
+                    class="w-full bg-bg border border-border rounded-md px-3 py-2 text-sm text-textMain placeholder-textMuted focus:outline-none focus:border-accent/70">
+            </div>
+            <div class="flex flex-wrap gap-1.5 pb-2">
+                <button data-nav-cat="Todos" type="button" class="px-2.5 py-1 text-[11px] mono-data rounded border border-border text-textMuted">Todos</button>
+                <button data-nav-cat="Android" type="button" class="px-2.5 py-1 text-[11px] mono-data rounded border border-border text-textMuted">Android</button>
+                <button data-nav-cat="PC" type="button" class="px-2.5 py-1 text-[11px] mono-data rounded border border-border text-textMuted">PC</button>
+                <button data-nav-cat="Ports" type="button" class="px-2.5 py-1 text-[11px] mono-data rounded border border-border text-textMuted">Ports</button>
+                <button data-nav-cat="Emuladores" type="button" class="px-2.5 py-1 text-[11px] mono-data rounded border border-border text-textMuted">Emuladores</button>
+            </div>
+            <a href="#top-juegos" class="mobile-nav-link block py-1.5 text-textMuted hover:text-textMain">Top</a>
+            <a href="#catalogo" class="mobile-nav-link block py-1.5 text-textMuted hover:text-textMain">Catálogo</a>
+            <a href="#comunidad-aportes" class="mobile-nav-link block py-1.5 text-textMuted hover:text-textMain">Comunidad</a>
+            <a href="#pedir" class="mobile-nav-link block py-1.5 text-textMuted hover:text-textMain">Pedir</a>
+            <a href="#apoyar" class="mobile-nav-link block py-1.5 text-textMuted hover:text-textMain">Recargas</a>
+            <button id="btn-mobile-auth" type="button" class="block w-full text-left py-1.5 text-textMuted hover:text-textMain">Cuenta / Panel</button>
+            <button id="btn-mobile-upload" type="button" class="block w-full text-left py-1.5 text-accent">Subir juegos</button>
         </div>
     </header>
 
     <main id="main-portal" class="flex-grow">
-        <section id="inicio" class="border-b border-border bg-bg hero-glow anim-rise">
+        <!-- HERO -->
+        <section id="inicio" class="border-b border-border">
             <div class="max-w-6xl mx-auto px-4 py-10 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7">
                     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface border border-border text-[11px] mono-data text-textMuted mb-4">
                         <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-                        <span>Enlaces directos · Sin acortadores</span>
+                        Enlaces directos · Sin acortadores
                     </div>
-                    <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-textMain mb-3">GAME WORLD</h1>
-                    <p class="text-base md:text-lg text-textMuted leading-relaxed mb-6 max-w-xl">
-                        Juegos, ports, emuladores y guías probadas. Filtra por plataforma, género o núcleo de emulación, comenta y comparte aportes.
+                    <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-textMain mb-3">GAME WORLD</h1>
+                    <p class="text-[15px] text-textMuted leading-relaxed mb-6 max-w-lg">
+                        Juegos, ports, emuladores y guías probadas. Filtra por plataforma o género, comenta y aporta.
                     </p>
-                    <div class="flex flex-wrap items-center gap-3">
-                        <a href="#top-juegos" class="px-5 py-2.5 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">Ver Top</a>
-                        <button id="btn-hero-upload" type="button" class="px-5 py-2.5 bg-surface hover:bg-surfaceHover border border-border text-textMain font-medium text-sm rounded btn-press">Subir juegos</button>
-                        <a href="https://chat.whatsapp.com/FDEWdSjmVAmCMFR1VxuvPx?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-surface hover:bg-surfaceHover border border-border text-textMain font-medium text-sm rounded btn-press">Grupo de WhatsApp</a>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <a href="#top-juegos" class="px-4 py-2 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">Ver Top</a>
+                        <button id="btn-hero-upload" type="button" class="px-4 py-2 bg-surface hover:bg-surfaceHover border border-border text-textMain font-medium text-sm rounded btn-press">Subir juegos</button>
+                        <a href="#pedir" class="px-4 py-2 bg-surface hover:bg-surfaceHover border border-border text-textMain font-medium text-sm rounded btn-press">Pedir juego</a>
                     </div>
                 </div>
-                <div class="lg:col-span-5 space-y-3">
-                    <div class="relative rounded-lg overflow-hidden border border-border bg-surface shadow-2xl aspect-[16/10] card-lift">
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-lg overflow-hidden border border-border bg-surface aspect-[16/10]">
                         <img
                             src="https://github.com/zamx0bit-rgb/game-world/blob/main/b0057013-704d-4664-82da-13b1db701b17.jpg?raw=true"
                             alt="Portada de GAME WORLD"
@@ -159,20 +178,20 @@
                             onerror="this.parentElement.innerHTML='<div class=&quot;w-full h-full flex items-center justify-center mono-data text-xs text-textMuted p-6 text-center&quot;>GAME WORLD</div>'"
                         >
                     </div>
-                    <div class="grid grid-cols-4 gap-2 text-[11px] mono-data">
-                        <button data-nav-cat="Android" type="button" class="atm-android border border-border hover:border-accent/60 rounded p-2 text-left card-lift">
+                    <div class="grid grid-cols-4 gap-2 mt-3 text-[11px] mono-data">
+                        <button data-nav-cat="Android" type="button" class="atm-android border border-border hover:border-accent/50 rounded p-2 text-left card-lift">
                             <div class="text-accent font-semibold">Android</div>
                             <div class="text-textMuted text-[10px]">APKs</div>
                         </button>
-                        <button data-nav-cat="PC" type="button" class="atm-pc border border-border hover:border-sky-400/60 rounded p-2 text-left card-lift">
+                        <button data-nav-cat="PC" type="button" class="atm-pc border border-border hover:border-sky-400/50 rounded p-2 text-left card-lift">
                             <div class="text-sky-300 font-semibold">PC</div>
                             <div class="text-textMuted text-[10px]">Repacks</div>
                         </button>
-                        <button data-nav-cat="Ports" type="button" class="atm-ports border border-border hover:border-amber/60 rounded p-2 text-left card-lift">
+                        <button data-nav-cat="Ports" type="button" class="atm-ports border border-border hover:border-amber/50 rounded p-2 text-left card-lift">
                             <div class="text-amber font-semibold">Ports</div>
                             <div class="text-textMuted text-[10px]">Mods</div>
                         </button>
-                        <button data-nav-cat="Emuladores" type="button" class="atm-emu border border-border hover:border-purple-400/60 rounded p-2 text-left card-lift">
+                        <button data-nav-cat="Emuladores" type="button" class="atm-emu border border-border hover:border-purple-400/50 rounded p-2 text-left card-lift">
                             <div class="text-purple-300 font-semibold">Emuladores</div>
                             <div class="text-textMuted text-[10px]">Núcleos</div>
                         </button>
@@ -181,11 +200,12 @@
             </div>
         </section>
 
-        <section id="top-juegos" class="max-w-6xl mx-auto px-4 py-10 border-b border-border anim-rise">
+        <!-- TOP -->
+        <section id="top-juegos" class="max-w-6xl mx-auto px-4 py-10 border-b border-border">
             <div class="flex items-center justify-between gap-4 mb-5">
                 <div class="flex items-center gap-3">
-                    <h2 class="text-lg md:text-xl font-bold text-textMain tracking-tight">Top de la comunidad</h2>
-                    <span class="px-2 py-0.5 text-[11px] mono-data bg-accent/10 border border-accent/30 text-accent rounded">Destacados</span>
+                    <h2 class="text-lg font-bold text-textMain tracking-tight">Top de la comunidad</h2>
+                    <span class="px-2 py-0.5 text-[10px] mono-data bg-accent/10 border border-accent/25 text-accent rounded">Destacados</span>
                 </div>
                 <span id="top-count-label" class="text-xs mono-data text-textMuted">0 juegos</span>
             </div>
@@ -194,92 +214,94 @@
             </div>
         </section>
 
-        <section id="catalogo" class="max-w-6xl mx-auto px-4 py-12 border-b border-border anim-rise">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <!-- CATÁLOGO -->
+        <section id="catalogo" class="max-w-6xl mx-auto px-4 py-12 border-b border-border">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
                 <div>
                     <div class="flex items-center gap-3">
-                        <h2 class="text-xl md:text-2xl font-bold text-textMain tracking-tight">Catálogo oficial</h2>
+                        <h2 class="text-xl font-bold text-textMain tracking-tight">Catálogo oficial</h2>
                         <span id="catalog-count-label" class="text-xs mono-data text-textMuted">0 títulos</span>
                     </div>
-                    <p class="text-sm text-textMuted mt-1">Subidas verificadas organizadas por plataforma, género y emulador.</p>
-                </div>
-                <div class="w-full md:w-72">
-                    <input id="search-input" type="text" placeholder="Buscar por nombre o género..." class="w-full bg-surface border border-border rounded px-3 py-2 text-sm text-textMain placeholder-textMuted focus:outline-none focus:border-accent transition-colors">
+                    <p class="text-sm text-textMuted mt-0.5">Organizado por plataforma, género y emulador.</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3" id="category-filters">
-                <button data-category="Todos" type="button" class="cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-accent bg-accent/10 text-accent shrink-0 btn-press">Todos</button>
-                <button data-category="Android" type="button" class="cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 btn-press">Android</button>
-                <button data-category="PC" type="button" class="cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 btn-press">PC</button>
-                <button data-category="Ports" type="button" class="cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 btn-press">Ports</button>
-                <button data-category="Emuladores" type="button" class="cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 btn-press">Emuladores</button>
+                <button data-category="Todos" type="button" class="cat-btn px-3 py-1.5 text-xs font-medium rounded border border-accent bg-accent/10 text-accent shrink-0 btn-press">Todos</button>
+                <button data-category="Android" type="button" class="cat-btn px-3 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 btn-press">Android</button>
+                <button data-category="PC" type="button" class="cat-btn px-3 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 btn-press">PC</button>
+                <button data-category="Ports" type="button" class="cat-btn px-3 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 btn-press">Ports</button>
+                <button data-category="Emuladores" type="button" class="cat-btn px-3 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 btn-press">Emuladores</button>
             </div>
 
-            <div id="subcategory-bar" class="hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-6"></div>
+            <div id="subcategory-bar" class="hidden items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-5"></div>
 
-            <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                <div class="col-span-full py-12 text-center text-sm text-textMuted border border-dashed border-border rounded">Cargando...</div>
+            <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+                <div class="col-span-full py-12 text-center text-sm text-textMuted border border-dashed border-border rounded">Cargando…</div>
             </div>
         </section>
 
-        <section id="comunidad-aportes" class="max-w-6xl mx-auto px-4 py-12 border-b border-border anim-rise">
+        <!-- COMUNIDAD -->
+        <section id="comunidad-aportes" class="max-w-6xl mx-auto px-4 py-12 border-b border-border">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div class="lg:col-span-8 space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <span class="text-[11px] mono-data uppercase tracking-wider text-amber">Espacio aparte</span>
-                            <h2 class="text-xl md:text-2xl font-bold text-textMain tracking-tight mt-1">Aportes de usuarios</h2>
+                            <h2 class="text-xl font-bold text-textMain tracking-tight mt-0.5">Aportes de usuarios</h2>
                         </div>
-                        <button id="btn-section-upload" type="button" class="px-4 py-2 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-xs rounded btn-press">
+                        <button id="btn-section-upload" type="button" class="px-3.5 py-1.5 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-xs rounded btn-press">
                             Abrir ventana para subir
                         </button>
                     </div>
-                    <div id="community-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div id="community-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div class="col-span-full py-10 text-center text-sm text-textMuted border border-dashed border-border rounded">Aún no hay aportes aprobados.</div>
                     </div>
                 </div>
 
-                <aside class="lg:col-span-4 bg-surface border border-border rounded-lg p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-border pb-3">
+                <aside class="lg:col-span-4 bg-surface border border-border rounded-lg p-4 space-y-3">
+                    <div class="flex items-center justify-between border-b border-border pb-2.5">
                         <div>
-                            <h3 class="text-base font-bold text-textMain">Ranking de aportadores</h3>
-                            <p class="text-xs text-textMuted">Según juegos aprobados</p>
+                            <h3 class="text-sm font-bold text-textMain">Ranking de aportadores</h3>
+                            <p class="text-[11px] text-textMuted">Según juegos aprobados</p>
                         </div>
-                        <span class="px-2 py-0.5 text-[10px] mono-data bg-amber/15 text-amber rounded">TOP</span>
+                        <span class="px-1.5 py-0.5 text-[10px] mono-data bg-amber/15 text-amber rounded">TOP</span>
                     </div>
-                    <div id="leaderboard-list" class="space-y-2.5">
+                    <div id="leaderboard-list" class="space-y-2">
                         <div class="text-xs text-textMuted py-4 text-center">Sin aportes aprobados todavía.</div>
                     </div>
                 </aside>
             </div>
         </section>
 
+        <!-- PETICIONES (guarda solo en Firestore) -->
         <section id="pedir" class="max-w-6xl mx-auto px-4 py-12 border-b border-border">
             <div class="bg-surface border border-border rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-                <div class="lg:col-span-5 p-6 md:p-8 bg-bg/60 border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between gap-6">
+                <div class="lg:col-span-5 p-6 md:p-7 bg-bg/50 border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between gap-5">
                     <div>
                         <span class="text-[11px] mono-data uppercase tracking-wider text-accent">Solicitudes</span>
-                        <h2 class="text-2xl font-bold text-textMain tracking-tight mt-2 mb-3">Pedir un juego</h2>
+                        <h2 class="text-xl font-bold text-textMain tracking-tight mt-1.5 mb-2">Pedir un juego</h2>
                         <p class="text-sm text-textMuted leading-relaxed">
-                            ¿Buscas un port específico, APK, versión de PC o ROM para PPSSPP/Dolphin? Envía el pedido y lo reviso en el apartado de peticiones.
+                            ¿Buscas un port, APK, versión de PC o ROM? Envía el pedido y se revisa desde el panel de peticiones.
                         </p>
                     </div>
-                    <div class="space-y-2 text-xs mono-data text-textMuted border-t border-border pt-4">
-                        <div class="flex items-center justify-between"><span>Respuesta</span><span class="text-textMain">Por lote</span></div>
-                        <div class="flex items-center justify-between"><span>Formato</span><span class="text-textMain">Directo / Sin acortar</span></div>
+                    <div class="space-y-1.5 text-xs mono-data text-textMuted border-t border-border pt-3">
+                        <div class="flex justify-between"><span>Respuesta</span><span class="text-textMain">Por lote</span></div>
+                        <div class="flex justify-between"><span>Formato</span><span class="text-textMain">Directo / Sin acortar</span></div>
                     </div>
                 </div>
-                <div class="lg:col-span-7 p-6 md:p-8">
-                    <form id="request-form" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="lg:col-span-7 p-6 md:p-7">
+                    <form id="request-form" class="space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                             <div>
-                                <label for="req-user" class="block text-[11px] mono-data uppercase text-textMuted mb-1.5">Apodo</label>
-                                <input id="req-user" type="text" required placeholder="Ej: Carlos" class="w-full bg-bg border border-border rounded px-3.5 py-2.5 text-sm text-textMain focus:outline-none focus:border-accent">
+                                <label for="req-user" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Apodo</label>
+                                <input id="req-user" type="text" required placeholder="Ej: Carlos"
+                                    class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
                             </div>
                             <div>
-                                <label for="req-platform" class="block text-[11px] mono-data uppercase text-textMuted mb-1.5">Plataforma</label>
-                                <select id="req-platform" required class="w-full bg-bg border border-border rounded px-3.5 py-2.5 text-sm text-textMain focus:outline-none focus:border-accent">
+                                <label for="req-platform" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Plataforma</label>
+                                <select id="req-platform" required
+                                    class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
                                     <option value="Android">Android</option>
                                     <option value="PC">PC</option>
                                     <option value="Ports">Ports</option>
@@ -288,15 +310,20 @@
                             </div>
                         </div>
                         <div>
-                            <label for="req-game" class="block text-[11px] mono-data uppercase text-textMuted mb-1.5">Título o emulador</label>
-                            <input id="req-game" type="text" required placeholder="Ej: Hollow Knight / Persona 3 Portable" class="w-full bg-bg border border-border rounded px-3.5 py-2.5 text-sm text-textMain focus:outline-none focus:border-accent">
+                            <label for="req-game" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Título o emulador</label>
+                            <input id="req-game" type="text" required placeholder="Ej: Hollow Knight / Persona 3 Portable"
+                                class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
                         </div>
                         <div>
-                            <label for="req-details" class="block text-[11px] mono-data uppercase text-textMuted mb-1.5">Versión o notas (opcional)</label>
-                            <textarea id="req-details" rows="3" placeholder="Idioma, build, emulador o requisitos..." class="w-full bg-bg border border-border rounded px-3.5 py-2.5 text-sm text-textMain resize-none focus:outline-none focus:border-accent"></textarea>
+                            <label for="req-details" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Versión o notas (opcional)</label>
+                            <textarea id="req-details" rows="2.5" placeholder="Idioma, build, emulador o requisitos…"
+                                class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain resize-none focus:outline-none focus:border-accent"></textarea>
                         </div>
-                        <button type="submit" id="req-submit-btn" class="px-5 py-2.5 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">Registrar petición</button>
-                        <div id="request-confirmation" class="hidden mt-4 p-4 bg-bg border border-accent/40 rounded">
+                        <button type="submit" id="req-submit-btn"
+                            class="px-4 py-2 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">
+                            Registrar petición
+                        </button>
+                        <div id="request-confirmation" class="hidden mt-3 p-3 bg-bg border border-accent/35 rounded">
                             <p class="text-sm text-accent font-medium">Petición registrada. Ya puedes revisarla en el apartado de peticiones.</p>
                         </div>
                     </form>
@@ -304,74 +331,89 @@
             </div>
         </section>
 
+        <!-- APOYO -->
         <section id="apoyar" class="max-w-6xl mx-auto px-4 py-12">
-            <div class="bg-surface border border-border rounded-lg p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-7 space-y-1.5">
+            <div class="bg-surface border border-border rounded-lg p-6 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-7 space-y-1">
                     <span class="text-[11px] mono-data uppercase tracking-wider text-amber">Apoyo directo</span>
-                    <h2 class="text-2xl font-bold text-textMain tracking-tight">Recargas y apoyo</h2>
-                    <p class="text-sm text-textMuted max-w-xl">
-                        Si el catálogo te sirve y quieres aportar con una recarga nacional o internacional, puedes hacerlo directo a Cubacel.
+                    <h2 class="text-xl font-bold text-textMain tracking-tight">Recargas y apoyo</h2>
+                    <p class="text-sm text-textMuted max-w-lg">
+                        Si el catálogo te sirve y quieres aportar con una recarga, puedes hacerlo directo a Cubacel.
                     </p>
                 </div>
-                <div class="lg:col-span-5 bg-bg border border-border rounded-lg p-4 flex flex-col gap-3">
+                <div class="lg:col-span-5 bg-bg border border-border rounded-lg p-4 flex flex-col gap-2.5">
                     <div class="flex items-center justify-between text-xs mono-data">
                         <span class="text-amber uppercase font-medium">Cubacel</span>
                         <span class="text-textMuted">Directo</span>
                     </div>
-                    <div class="text-2xl font-bold mono-data text-textMain tracking-tight">+53 53265574</div>
-                    <div class="grid grid-cols-2 gap-2 pt-1">
-                        <button id="btn-copy-phone" type="button" class="px-3.5 py-2 bg-surface hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain btn-press">Copiar número</button>
-                        <a href="https://wa.me/5353265574?text=Hola%2C%20te%20escribo%20desde%20GAME%20WORLD%20por%20una%20recarga." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-amber hover:brightness-105 text-[#1c1917] font-semibold text-xs rounded text-center btn-press">WhatsApp</a>
+                    <div class="text-xl font-bold mono-data text-textMain tracking-tight">+53 53265574</div>
+                    <div class="grid grid-cols-2 gap-2 pt-0.5">
+                        <button id="btn-copy-phone" type="button"
+                            class="px-3 py-1.5 bg-surface hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain btn-press">
+                            Copiar número
+                        </button>
+                        <a href="https://wa.me/5353265574?text=Hola%2C%20te%20escribo%20desde%20GAME%20WORLD%20por%20una%20recarga."
+                            target="_blank" rel="noopener noreferrer"
+                            class="px-3 py-1.5 bg-amber hover:brightness-105 text-[#1c1917] font-semibold text-xs rounded text-center btn-press">
+                            WhatsApp
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- VENTANA INTERNA APARTE: SUBIR JUEGOS DE LA COMUNIDAD -->
-    <section id="community-studio-view" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 py-10 anim-rise">
+    <!-- VENTANA INTERNA: SUBIR JUEGOS -->
+    <section id="community-studio-view" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 py-10">
         <div class="bg-surface border border-border rounded-lg overflow-hidden">
-            <div class="px-5 py-4 border-b border-border flex items-center justify-between gap-4 bg-bg/60">
+            <div class="px-5 py-3.5 border-b border-border flex items-center justify-between gap-4 bg-bg/50">
                 <div class="flex items-center gap-3">
                     <img
                         src="https://github.com/zamx0bit-rgb/game-world/blob/main/b0057013-704d-4664-82da-13b1db701b17.jpg?raw=true"
                         alt="Logo"
-                        class="w-8 h-8 rounded object-cover border border-border"
+                        class="w-7 h-7 rounded object-cover border border-border"
                         onerror="this.style.display='none'"
                     >
                     <div>
-                        <h2 class="text-lg font-bold text-textMain leading-none">Publicar juego</h2>
-                        <p class="text-xs text-textMuted mt-1">Ventana de comunidad · Se muestra tras aprobación</p>
+                        <h2 class="text-base font-bold text-textMain leading-none">Publicar juego</h2>
+                        <p class="text-[11px] text-textMuted mt-0.5">Ventana de comunidad · Se muestra tras aprobación</p>
                     </div>
                 </div>
-                <button id="btn-back-portal" type="button" class="px-3.5 py-1.5 bg-surface hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain btn-press">
+                <button id="btn-back-portal" type="button"
+                    class="px-3 py-1.5 bg-surface hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain btn-press">
                     Volver al inicio
                 </button>
             </div>
 
-            <div class="p-5 md:p-6 space-y-6">
-                <form id="community-submit-form" class="space-y-3.5">
+            <div class="p-5 space-y-5">
+                <form id="community-submit-form" class="space-y-3">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <input id="c-title" type="text" required placeholder="Nombre del juego" class="bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
-                        <select id="c-category" required class="bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
+                        <input id="c-title" type="text" required placeholder="Nombre del juego"
+                            class="bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
+                        <select id="c-category" required
+                            class="bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
                             <option value="Android">Android</option>
                             <option value="PC">PC</option>
                             <option value="Ports">Ports</option>
                             <option value="Emuladores">Emuladores</option>
                         </select>
-                        <input id="c-size" type="text" required placeholder="Peso (ej: 850 MB)" class="bg-bg border border-border rounded px-3 py-2 text-sm mono-data text-textMain focus:outline-none focus:border-accent">
+                        <input id="c-size" type="text" required placeholder="Peso (ej: 850 MB)"
+                            class="bg-bg border border-border rounded px-3 py-2 text-sm mono-data text-textMain focus:outline-none focus:border-accent">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <input id="c-link" type="url" required placeholder="Enlace directo (MediaFire, Gofile, Mega...)" class="bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
-                        <input id="c-cover" type="url" placeholder="URL de portada (opcional)" class="bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
+                        <input id="c-link" type="url" required placeholder="Enlace directo (MediaFire, Gofile, Mega…)"
+                            class="bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
+                        <input id="c-cover" type="url" placeholder="URL de portada (opcional)"
+                            class="bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
                     </div>
-                    <textarea id="c-desc" rows="3" required placeholder="Notas rápidas, versión o requisitos..." class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain resize-none focus:outline-none focus:border-accent"></textarea>
-                    <button type="submit" class="px-5 py-2.5 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">
+                    <textarea id="c-desc" rows="3" required placeholder="Notas rápidas, versión o requisitos…"
+                        class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain resize-none focus:outline-none focus:border-accent"></textarea>
+                    <button type="submit" class="px-4 py-2 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">
                         Enviar para aprobación
                     </button>
                 </form>
 
-                <div class="border-t border-border pt-4 space-y-2.5">
+                <div class="border-t border-border pt-4 space-y-2">
                     <h3 class="text-sm font-bold text-textMain">Mis envíos</h3>
                     <div id="my-submissions-list" class="space-y-2">
                         <div class="text-xs text-textMuted border border-dashed border-border rounded p-3">Sin envíos todavía.</div>
@@ -381,13 +423,14 @@
         </div>
     </section>
 
+    <!-- FOOTER -->
     <footer id="sobre" class="border-t border-border bg-bg/90 mt-auto">
-        <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-textMuted">
+        <div class="max-w-6xl mx-auto px-4 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-textMuted">
             <div class="flex items-center gap-3">
                 <img
                     src="https://github.com/zamx0bit-rgb/game-world/blob/main/b0057013-704d-4664-82da-13b1db701b17.jpg?raw=true"
                     alt="Logo GAME WORLD"
-                    class="w-8 h-8 rounded object-cover border border-border shrink-0"
+                    class="w-7 h-7 rounded object-cover border border-border shrink-0"
                     onerror="this.style.display='none'"
                 >
                 <div class="space-y-0.5">
@@ -399,22 +442,21 @@
                 <a href="#top-juegos" class="hover:text-textMain transition-colors">Top</a>
                 <a href="#catalogo" class="hover:text-textMain transition-colors">Catálogo</a>
                 <a href="#comunidad-aportes" class="hover:text-textMain transition-colors">Comunidad</a>
-                <a href="https://chat.whatsapp.com/FDEWdSjmVAmCMFR1VxuvPx?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">WhatsApp</a>
             </div>
         </div>
     </footer>
 
     <!-- MODAL JUEGO -->
-    <div id="game-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-surface border border-border rounded-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto modal-pop">
-            <div class="sticky top-0 bg-surface border-b border-border px-5 py-4 flex items-center justify-between gap-4 z-10">
-                <h3 id="modal-game-title" class="text-lg font-bold text-textMain truncate">Título</h3>
-                <button id="btn-close-game-modal" type="button" class="text-textMuted hover:text-textMain">✕</button>
+    <div id="game-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-surface border border-border rounded-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto modal-pop relative">
+            <div class="sticky top-0 bg-surface border-b border-border px-5 py-3.5 flex items-center justify-between gap-4 z-10">
+                <h3 id="modal-game-title" class="text-base font-bold text-textMain truncate">Título</h3>
+                <button id="btn-close-game-modal" type="button" class="text-textMuted hover:text-textMain text-lg leading-none p-1" aria-label="Cerrar">✕</button>
             </div>
             <div class="p-5 space-y-4">
-                <div id="modal-game-cover-container" class="w-full h-56 bg-bg border border-border rounded overflow-hidden flex items-center justify-center"></div>
+                <div id="modal-game-cover-container" class="w-full h-52 bg-bg border border-border rounded overflow-hidden flex items-center justify-center"></div>
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs mono-data">
-                    <div class="flex flex-wrap gap-2">
+                    <div class="flex flex-wrap gap-1.5">
                         <span id="modal-game-category" class="px-2 py-0.5 bg-bg border border-border rounded text-accent"></span>
                         <span id="modal-game-genre" class="hidden px-2 py-0.5 bg-bg border border-border rounded text-textMain"></span>
                         <span id="modal-game-badge" class="hidden px-2 py-0.5 bg-bg border border-amber/40 rounded text-amber"></span>
@@ -428,7 +470,7 @@
                 <p id="modal-game-reqs" class="text-sm text-textMain bg-bg border border-border rounded p-3 whitespace-pre-line"></p>
                 <p id="modal-game-guide" class="text-sm text-textMuted whitespace-pre-line"></p>
 
-                <div id="modal-note-wrapper" class="hidden p-4 bg-bg border border-amber/30 rounded space-y-2">
+                <div id="modal-note-wrapper" class="hidden p-3.5 bg-bg border border-amber/30 rounded space-y-2">
                     <p id="modal-game-note" class="text-sm text-textMain whitespace-pre-line"></p>
                     <div id="admin-inline-note-box" class="hidden pt-2 border-t border-border space-y-2">
                         <textarea id="admin-inline-note-input" rows="2" class="w-full bg-surface border border-border rounded px-3 py-1.5 text-xs text-textMain"></textarea>
@@ -438,7 +480,8 @@
 
                 <div class="flex items-center justify-between gap-3 border-t border-border pt-3">
                     <span id="modal-game-server" class="text-xs mono-data text-textMuted"></span>
-                    <a id="modal-game-download" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">Descargar</a>
+                    <a id="modal-game-download" href="#" target="_blank" rel="noopener noreferrer"
+                        class="px-4 py-2 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">Descargar</a>
                 </div>
 
                 <div class="border-t border-border pt-4 space-y-3">
@@ -447,10 +490,14 @@
                         <span id="comments-count-label" class="text-xs mono-data text-textMuted">0</span>
                     </div>
                     <form id="comment-form" class="space-y-2">
-                        <textarea id="comment-input" rows="2" required placeholder="Escribe un comentario sobre el juego..." class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain placeholder-textMuted resize-none focus:outline-none focus:border-accent"></textarea>
+                        <textarea id="comment-input" rows="2" required placeholder="Escribe un comentario sobre el juego…"
+                            class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain placeholder-textMuted resize-none focus:outline-none focus:border-accent"></textarea>
                         <div class="flex items-center justify-between gap-2">
                             <span id="comment-author-hint" class="text-[11px] mono-data text-textMuted">Inicia sesión para comentar</span>
-                            <button type="submit" id="btn-submit-comment" class="px-4 py-1.5 bg-surface hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain btn-press">Comentar</button>
+                            <button type="submit" id="btn-submit-comment"
+                                class="px-3.5 py-1.5 bg-surface hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain btn-press">
+                                Comentar
+                            </button>
                         </div>
                     </form>
                     <div id="comments-list" class="space-y-2"></div>
@@ -459,10 +506,10 @@
         </div>
     </div>
 
-    <!-- MODAL INICIO DE SESIÓN / CUENTA + PANEL -->
-    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-surface border border-border rounded-lg w-full max-w-4xl max-h-[92vh] overflow-y-auto modal-pop">
-            <div class="sticky top-0 bg-surface border-b border-border px-5 py-3.5 flex items-center justify-between gap-4 z-10">
+    <!-- MODAL AUTH / PANEL -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-surface border border-border rounded-lg w-full max-w-4xl max-h-[92vh] overflow-y-auto modal-pop relative">
+            <div class="sticky top-0 bg-surface border-b border-border px-5 py-3 flex items-center justify-between gap-4 z-10">
                 <div class="flex items-center gap-2.5">
                     <img
                         src="https://github.com/zamx0bit-rgb/game-world/blob/main/b0057013-704d-4664-82da-13b1db701b17.jpg?raw=true"
@@ -470,11 +517,11 @@
                         class="w-6 h-6 rounded object-cover border border-border"
                         onerror="this.style.display='none'"
                     >
-                    <h3 id="auth-modal-title" class="text-base font-bold text-textMain">Inicio de sesión</h3>
+                    <h3 id="auth-modal-title" class="text-sm font-bold text-textMain">Inicio de sesión</h3>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button id="btn-logout" type="button" class="hidden px-3 py-1 text-xs mono-data bg-bg border border-border rounded text-textMuted hover:text-textMain">Cerrar sesión</button>
-                    <button id="btn-close-auth-modal" type="button" class="text-textMuted hover:text-textMain">✕</button>
+                    <button id="btn-logout" type="button" class="hidden px-2.5 py-1 text-xs mono-data bg-bg border border-border rounded text-textMuted hover:text-textMain">Cerrar sesión</button>
+                    <button id="btn-close-auth-modal" type="button" class="text-textMuted hover:text-textMain text-lg leading-none p-1" aria-label="Cerrar">✕</button>
                 </div>
             </div>
 
@@ -487,18 +534,24 @@
                 <form id="auth-form" class="space-y-3">
                     <div id="signup-name-wrapper" class="hidden">
                         <label for="auth-name" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Nombre o apodo</label>
-                        <input id="auth-name" type="text" placeholder="Ej: Mateo" class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
+                        <input id="auth-name" type="text" placeholder="Ej: Mateo"
+                            class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
                     </div>
                     <div>
                         <label for="auth-email" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Correo</label>
-                        <input id="auth-email" type="email" required autocomplete="email" placeholder="correo@ejemplo.com" class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
+                        <input id="auth-email" type="email" required autocomplete="email" placeholder="correo@ejemplo.com"
+                            class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
                     </div>
                     <div>
                         <label for="auth-password" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Contraseña</label>
-                        <input id="auth-password" type="password" required autocomplete="current-password" placeholder="Contraseña" class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
+                        <input id="auth-password" type="password" required autocomplete="current-password" placeholder="Contraseña"
+                            class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain focus:outline-none focus:border-accent">
                     </div>
                     <p id="auth-error" class="hidden text-xs text-red-400 bg-red-950/40 border border-red-900/50 rounded p-2"></p>
-                    <button type="submit" id="btn-auth-submit" class="w-full px-4 py-2.5 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">Iniciar sesión</button>
+                    <button type="submit" id="btn-auth-submit"
+                        class="w-full px-4 py-2 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">
+                        Iniciar sesión
+                    </button>
                 </form>
             </div>
 
@@ -509,10 +562,12 @@
                     <div id="profile-email" class="text-xs mono-data text-textMuted"></div>
                 </div>
                 <form id="profile-name-form" class="flex gap-2">
-                    <input id="profile-name-input" type="text" required placeholder="Cambiar nombre o apodo" class="flex-1 bg-bg border border-border rounded px-3 py-2 text-sm text-textMain">
-                    <button type="submit" class="px-4 py-2 bg-surface hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain">Guardar</button>
+                    <input id="profile-name-input" type="text" required placeholder="Cambiar nombre o apodo"
+                        class="flex-1 bg-bg border border-border rounded px-3 py-2 text-sm text-textMain">
+                    <button type="submit" class="px-3.5 py-2 bg-surface hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain">Guardar</button>
                 </form>
-                <button id="btn-profile-upload" type="button" class="w-full py-2.5 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">
+                <button id="btn-profile-upload" type="button"
+                    class="w-full py-2 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded btn-press">
                     Ir a ventana Subir juegos
                 </button>
             </div>
@@ -529,7 +584,7 @@
                         <span id="pending-count-badge" class="px-1.5 py-0.5 text-[10px] mono-data bg-amber/20 text-amber rounded">0</span>
                     </button>
                 </div>
-                <div id="panel-games" class="space-y-6">
+                <div id="panel-games" class="space-y-5">
                     <form id="admin-game-form" class="bg-bg border border-border rounded p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <h4 id="game-form-title" class="text-sm font-semibold text-textMain">Publicar juego</h4>
@@ -562,7 +617,7 @@
                         <textarea id="g-desc" rows="2" required placeholder="Descripción" class="w-full bg-surface border border-border rounded px-3 py-1.5 text-sm text-textMain"></textarea>
                         <textarea id="g-guide" rows="2" placeholder="Guía de instalación" class="w-full bg-surface border border-border rounded px-3 py-1.5 text-sm text-textMain"></textarea>
                         <input id="g-note" type="text" placeholder="Nota privada" class="w-full bg-surface border border-border rounded px-3 py-1.5 text-sm text-textMain">
-                        <button type="submit" id="btn-save-game" class="px-5 py-2 bg-accent text-[#052e16] font-semibold text-sm rounded btn-press">Guardar</button>
+                        <button type="submit" id="btn-save-game" class="px-4 py-1.5 bg-accent text-[#052e16] font-semibold text-sm rounded btn-press">Guardar</button>
                     </form>
                     <div id="admin-games-list" class="space-y-2"></div>
                 </div>
@@ -675,12 +730,12 @@
 
         function getDownloadKey(source, gameId) {
             const actor = currentUser ? `uid_${currentUser.uid}` : 'anon';
-            return `gw_dl_${source}_${gameId}_${actor}`;
+            return `gw_dl_\( {source}_ \){gameId}_${actor}`;
         }
 
         function hasAlreadyDownloaded(source, gameId) {
             if (localStorage.getItem(getDownloadKey(source, gameId)) === '1') return true;
-            if (currentUser && localStorage.getItem(`gw_dl_${source}_${gameId}_uid_${currentUser.uid}`) === '1') return true;
+            if (currentUser && localStorage.getItem(`gw_dl_\( {source}_ \){gameId}_uid_${currentUser.uid}`) === '1') return true;
             return false;
         }
 
@@ -727,7 +782,7 @@
         function populateGenreSelect(category, selectedValue = '') {
             const select = document.getElementById('g-genre');
             const options = SUBCATEGORIES[category] || ['General'];
-            select.innerHTML = options.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('');
+            select.innerHTML = options.map(opt => `<option value="\( {escapeHtml(opt)}"> \){escapeHtml(opt)}</option>`).join('');
             if (selectedValue && options.includes(selectedValue)) {
                 select.value = selectedValue;
             } else if (selectedValue) {
@@ -743,8 +798,8 @@
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 const active = btn.dataset.category === currentCategory;
                 btn.className = active
-                    ? 'cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-accent bg-accent/10 text-accent shrink-0 btn-press'
-                    : 'cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 btn-press';
+                    ? 'cat-btn px-3 py-1.5 text-xs font-medium rounded border border-accent bg-accent/10 text-accent shrink-0 btn-press'
+                    : 'cat-btn px-3 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 btn-press';
             });
 
             const bar = document.getElementById('subcategory-bar');
@@ -762,9 +817,9 @@
             bar.innerHTML = items.map(sub => {
                 const active = sub === currentSubcategory;
                 const cls = active
-                    ? 'sub-btn px-3 py-1 text-[11px] mono-data rounded-full border border-accent/60 bg-accent/15 text-accent shrink-0 transition-colors'
+                    ? 'sub-btn px-3 py-1 text-[11px] mono-data rounded-full border border-accent/50 bg-accent/12 text-accent shrink-0 transition-colors'
                     : 'sub-btn px-3 py-1 text-[11px] mono-data rounded-full border border-border bg-bg text-textMuted hover:text-textMain shrink-0 transition-colors';
-                return `<button data-sub="${escapeHtml(sub)}" type="button" class="${cls}">${escapeHtml(sub)}</button>`;
+                return `<button data-sub="\( {escapeHtml(sub)}" type="button" class=" \){cls}">${escapeHtml(sub)}</button>`;
             }).join('');
 
             bar.querySelectorAll('.sub-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -790,14 +845,15 @@
                 const hasCover = safeCover !== '#';
                 const badgeText = game.badge || game.genre || game.size || '';
                 return `
-                    <button data-open-game="${escapeHtml(game.id)}" data-source="games" type="button" class="group relative aspect-[3/4] ${atmosphereClass(game.category)} border border-border hover:border-accent/60 rounded overflow-hidden text-left card-lift">
+                    <button data-open-game="${escapeHtml(game.id)}" data-source="games" type="button"
+                        class="group relative aspect-[3/4] ${atmosphereClass(game.category)} border border-border hover:border-accent/50 rounded overflow-hidden text-left card-lift">
                         ${hasCover
-                            ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">`
+                            ? `<img src="\( {escapeHtml(safeCover)}" alt=" \){escapeHtml(game.title)}" class="w-full h-full object-cover">`
                             : `<div class="w-full h-full flex items-center justify-center p-2 text-center mono-data text-[11px] uppercase text-textMuted">${escapeHtml(game.category)}</div>`}
                         <div class="poster-scrim absolute inset-0 flex flex-col justify-between p-2">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="px-1.5 py-0.5 text-[10px] mono-data font-medium bg-bg/90 border border-border rounded text-accent">${escapeHtml(game.category)}</span>
-                                ${badgeText ? `<span class="px-1.5 py-0.5 text-[10px] mono-data font-medium bg-amber/90 text-[#1c1917] rounded truncate max-w-[85px]">${escapeHtml(badgeText)}</span>` : ''}
+                                \( {badgeText ? `<span class="px-1.5 py-0.5 text-[10px] mono-data font-medium bg-amber/90 text-[#1c1917] rounded truncate max-w-[80px]"> \){escapeHtml(badgeText)}</span>` : ''}
                             </div>
                             <span class="text-xs font-semibold text-textMain line-clamp-2 leading-snug">${escapeHtml(game.title)}</span>
                         </div>
@@ -835,19 +891,22 @@
                 const badgeText = game.badge || '';
                 const downloads = Number(game.downloads || 0);
                 return `
-                    <article class="bg-surface border border-border hover:bg-surfaceHover/60 rounded overflow-hidden flex flex-col card-lift">
+                    <article class="bg-surface border border-border hover:bg-surfaceHover/50 rounded overflow-hidden flex flex-col card-lift">
                         <div class="relative aspect-[4/3] ${atmosphereClass(game.category)} flex items-center justify-center border-b border-border overflow-hidden">
-                            ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">` : `<span class="mono-data text-xs uppercase text-textMuted">${escapeHtml(game.category)}</span>`}
-                            ${badgeText ? `<span class="absolute top-2 right-2 px-1.5 py-0.5 text-[10px] mono-data font-medium bg-bg/90 border border-border rounded text-amber">${escapeHtml(badgeText)}</span>` : ''}
+                            \( {hasCover ? `<img src=" \){escapeHtml(safeCover)}" alt="\( {escapeHtml(game.title)}" class="w-full h-full object-cover">` : `<span class="mono-data text-xs uppercase text-textMuted"> \){escapeHtml(game.category)}</span>`}
+                            \( {badgeText ? `<span class="absolute top-2 right-2 px-1.5 py-0.5 text-[10px] mono-data font-medium bg-bg/90 border border-border rounded text-amber"> \){escapeHtml(badgeText)}</span>` : ''}
                         </div>
-                        <div class="p-3.5 flex flex-col flex-grow">
+                        <div class="p-3 flex flex-col flex-grow">
                             <div class="flex items-center justify-between gap-2 text-[11px] mono-data mb-1">
-                                <span class="text-accent truncate">${escapeHtml(game.category)}${game.genre ? ` · ${escapeHtml(game.genre)}` : ''}</span>
+                                <span class="text-accent truncate">\( {escapeHtml(game.category)} \){game.genre ? ` · ${escapeHtml(game.genre)}` : ''}</span>
                                 <span class="text-textMuted shrink-0">${escapeHtml(game.size)}</span>
                             </div>
-                            <h3 class="font-semibold text-textMain text-sm mb-2 line-clamp-2">${escapeHtml(game.title)}</h3>
-                            <div class="text-[11px] mono-data text-textMuted mb-3">${downloads} descargas</div>
-                            <button data-open-game="${escapeHtml(game.id)}" type="button" class="mt-auto w-full py-2 px-3 bg-bg hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain btn-press">Abrir</button>
+                            <h3 class="font-semibold text-textMain text-sm mb-1.5 line-clamp-2">${escapeHtml(game.title)}</h3>
+                            <div class="text-[11px] mono-data text-textMuted mb-2.5">${downloads} descargas</div>
+                            <button data-open-game="${escapeHtml(game.id)}" type="button"
+                                class="mt-auto w-full py-1.5 px-3 bg-bg hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain btn-press">
+                                Abrir
+                            </button>
                         </div>
                     </article>
                 `;
@@ -867,17 +926,20 @@
                     const hasCover = safeCover !== '#';
                     return `
                         <article class="bg-surface border border-border rounded overflow-hidden flex flex-col card-lift">
-                            <div class="h-32 ${atmosphereClass(item.category)} border-b border-border overflow-hidden flex items-center justify-center">
-                                ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover">` : `<span class="mono-data text-xs uppercase text-textMuted">${escapeHtml(item.category)}</span>`}
+                            <div class="h-28 ${atmosphereClass(item.category)} border-b border-border overflow-hidden flex items-center justify-center">
+                                \( {hasCover ? `<img src=" \){escapeHtml(safeCover)}" alt="\( {escapeHtml(item.title)}" class="w-full h-full object-cover">` : `<span class="mono-data text-xs uppercase text-textMuted"> \){escapeHtml(item.category)}</span>`}
                             </div>
-                            <div class="p-3.5 flex flex-col flex-grow gap-2">
+                            <div class="p-3 flex flex-col flex-grow gap-1.5">
                                 <div class="flex items-center justify-between text-[11px] mono-data">
                                     <span class="text-amber">${escapeHtml(item.category)}</span>
                                     <span class="text-textMuted">${escapeHtml(item.size || '')}</span>
                                 </div>
                                 <h3 class="font-semibold text-sm text-textMain line-clamp-1">${escapeHtml(item.title)}</h3>
                                 <div class="text-[11px] mono-data text-textMuted">Por ${escapeHtml(item.author || 'Usuario')}</div>
-                                <button data-open-comm="${escapeHtml(item.id)}" type="button" class="mt-auto w-full py-1.5 bg-bg hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain btn-press">Abrir</button>
+                                <button data-open-comm="${escapeHtml(item.id)}" type="button"
+                                    class="mt-auto w-full py-1.5 bg-bg hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain btn-press">
+                                    Abrir
+                                </button>
                             </div>
                         </article>
                     `;
@@ -902,8 +964,8 @@
             }
             board.innerHTML = ranking.map((row, idx) => `
                 <div class="flex items-center justify-between bg-bg border border-border rounded px-3 py-2 text-xs">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="mono-data font-semibold ${idx === 0 ? 'text-amber' : 'text-textMuted'}">#${idx + 1}</span>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="mono-data font-semibold \( {idx === 0 ? 'text-amber' : 'text-textMuted'}"># \){idx + 1}</span>
                         <span class="font-medium text-textMain truncate">${escapeHtml(row.name)}</span>
                     </div>
                     <span class="mono-data text-accent shrink-0">${row.total} ${row.total === 1 ? 'juego' : 'juegos'}</span>
@@ -931,7 +993,7 @@
                             <div class="font-semibold text-textMain">${escapeHtml(s.title)}</div>
                             <div class="mono-data text-textMuted">${escapeHtml(s.category)} · ${escapeHtml(s.size || '')}</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded mono-data ${statusCls}">${statusLabel}</span>
+                        <span class="px-2 py-0.5 rounded mono-data \( {statusCls}"> \){statusLabel}</span>
                     </div>
                 `;
             }).join('');
@@ -956,7 +1018,7 @@
                             <span class="text-accent font-medium">${escapeHtml(c.author || 'Usuario')}</span>
                             <div class="flex items-center gap-2 text-textMuted">
                                 <span>${escapeHtml(dateStr)}</span>
-                                ${canDelete ? `<button data-del-comment="${escapeHtml(c.id)}" type="button" class="text-red-400 hover:underline">Borrar</button>` : ''}
+                                \( {canDelete ? `<button data-del-comment=" \){escapeHtml(c.id)}" type="button" class="text-red-400 hover:underline">Borrar</button>` : ''}
                             </div>
                         </div>
                         <p class="text-xs text-textMain whitespace-pre-line">${escapeHtml(c.text)}</p>
@@ -1036,10 +1098,10 @@
             document.getElementById('modal-game-download').href = sanitizeUrl(game.link);
 
             const coverBox = document.getElementById('modal-game-cover-container');
-            coverBox.className = `w-full h-56 ${atmosphereClass(game.category)} border border-border rounded overflow-hidden flex items-center justify-center`;
+            coverBox.className = `w-full h-52 ${atmosphereClass(game.category)} border border-border rounded overflow-hidden flex items-center justify-center`;
             const safeCover = sanitizeUrl(game.cover);
             coverBox.innerHTML = safeCover !== '#'
-                ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">`
+                ? `<img src="\( {escapeHtml(safeCover)}" alt=" \){escapeHtml(game.title)}" class="w-full h-full object-cover">`
                 : `<span class="mono-data text-xs uppercase text-textMuted">${escapeHtml(game.category || '')}</span>`;
 
             const noteWrapper = document.getElementById('modal-note-wrapper');
@@ -1055,6 +1117,34 @@
             }
             document.getElementById('game-modal').classList.remove('hidden');
         }
+
+        // Cierre de modales: clic fuera + Esc
+        function closeGameModal() {
+            document.getElementById('game-modal').classList.add('hidden');
+            if (unsubscribeComments) {
+                unsubscribeComments();
+                unsubscribeComments = null;
+                subscribedGameId = null;
+            }
+        }
+
+        function closeAuthModal() {
+            pendingUploadAfterLogin = false;
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        document.getElementById('game-modal').addEventListener('click', e => {
+            if (e.target === document.getElementById('game-modal')) closeGameModal();
+        });
+        document.getElementById('auth-modal').addEventListener('click', e => {
+            if (e.target === document.getElementById('auth-modal')) closeAuthModal();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                if (!document.getElementById('game-modal').classList.contains('hidden')) closeGameModal();
+                else if (!document.getElementById('auth-modal').classList.contains('hidden')) closeAuthModal();
+            }
+        });
 
         document.getElementById('comment-form').addEventListener('submit', async e => {
             e.preventDefault();
@@ -1083,6 +1173,7 @@
             }
         });
 
+        // Contador de 1 descarga por usuario (localStorage + download_receipts)
         document.getElementById('modal-game-download').addEventListener('click', async () => {
             if (!activeGameId) return;
             const source = activeSource;
@@ -1098,7 +1189,7 @@
             try {
                 const targetCol = source === 'community' ? submissionsCol : gamesCol;
                 if (currentUser) {
-                    const receiptRef = doc(db, 'download_receipts', `${source}_${gameId}_${currentUser.uid}`);
+                    const receiptRef = doc(db, 'download_receipts', `\( {source}_ \){gameId}_${currentUser.uid}`);
                     await setDoc(receiptRef, {
                         source,
                         gameId,
@@ -1131,10 +1222,10 @@
                             <span>${escapeHtml(g.title)}</span>
                             ${g.isTop ? `<span class="px-1.5 py-0.5 text-[10px] mono-data bg-accent/15 text-accent rounded">TOP</span>` : ''}
                         </div>
-                        <div class="text-xs mono-data text-textMuted">${escapeHtml(g.category)}${g.genre ? ` · ${escapeHtml(g.genre)}` : ''} · ${escapeHtml(g.size)} · ${Number(g.downloads || 0)} desc.</div>
+                        <div class="text-xs mono-data text-textMuted">\( {escapeHtml(g.category)} \){g.genre ? ` · ${escapeHtml(g.genre)}` : ''} · ${escapeHtml(g.size)} · ${Number(g.downloads || 0)} desc.</div>
                     </div>
                     <div class="flex gap-2">
-                        <button data-toggle-top="${escapeHtml(g.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs text-accent">${g.isTop ? 'Quitar Top' : 'Poner Top'}</button>
+                        <button data-toggle-top="\( {escapeHtml(g.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs text-accent"> \){g.isTop ? 'Quitar Top' : 'Poner Top'}</button>
                         <button data-edit-game="${escapeHtml(g.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs text-textMain">Editar</button>
                         <button data-delete-game="${escapeHtml(g.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs text-red-400">Borrar</button>
                     </div>
@@ -1192,13 +1283,13 @@
                         <div class="space-y-1">
                             <div class="text-sm font-semibold text-textMain flex items-center gap-2">
                                 <span>${escapeHtml(s.title)}</span>
-                                <span class="px-1.5 py-0.5 text-[10px] mono-data rounded ${isApproved ? 'bg-accent/15 text-accent' : 'bg-amber/15 text-amber'}">${isApproved ? 'APROBADO' : 'PENDIENTE'}</span>
+                                <span class="px-1.5 py-0.5 text-[10px] mono-data rounded \( {isApproved ? 'bg-accent/15 text-accent' : 'bg-amber/15 text-amber'}"> \){isApproved ? 'APROBADO' : 'PENDIENTE'}</span>
                             </div>
                             <div class="text-xs mono-data text-textMuted">Por: ${escapeHtml(s.author || 'Usuario')} · ${escapeHtml(s.category)} · ${escapeHtml(s.size || '')}</div>
                             <div class="text-xs text-accent break-all">${escapeHtml(s.link || '')}</div>
                         </div>
                         <div class="flex gap-2">
-                            ${!isApproved ? `<button data-approve-sub="${escapeHtml(s.id)}" type="button" class="px-2.5 py-1 bg-accent text-[#052e16] font-semibold rounded text-xs">Aprobar</button>` : ''}
+                            \( {!isApproved ? `<button data-approve-sub=" \){escapeHtml(s.id)}" type="button" class="px-2.5 py-1 bg-accent text-[#052e16] font-semibold rounded text-xs">Aprobar</button>` : ''}
                             <button data-delete-sub="${escapeHtml(s.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs text-red-400">Borrar</button>
                         </div>
                     </div>
@@ -1230,12 +1321,12 @@
             list.innerHTML = allRequests.map(r => `
                 <div class="bg-bg border border-border rounded p-3.5 flex flex-wrap items-start justify-between gap-3">
                     <div class="space-y-1">
-                        <div class="text-sm font-semibold text-textMain">${escapeHtml(r.game)} <span class="text-xs mono-data text-accent">(${escapeHtml(r.platform)})</span></div>
+                        <div class="text-sm font-semibold text-textMain">\( {escapeHtml(r.game)} <span class="text-xs mono-data text-accent">( \){escapeHtml(r.platform)})</span></div>
                         <div class="text-xs text-textMuted">Por: ${escapeHtml(r.user)}</div>
-                        ${r.details ? `<p class="text-xs text-textMain/80 whitespace-pre-line">${escapeHtml(r.details)}</p>` : ''}
+                        \( {r.details ? `<p class="text-xs text-textMain/80 whitespace-pre-line"> \){escapeHtml(r.details)}</p>` : ''}
                     </div>
                     <div class="flex gap-2">
-                        <button data-toggle-req="${escapeHtml(r.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs ${r.status === 'done' ? 'text-accent' : 'text-amber'}">${r.status === 'done' ? 'Listo' : 'Marcar listo'}</button>
+                        <button data-toggle-req="${escapeHtml(r.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs \( {r.status === 'done' ? 'text-accent' : 'text-amber'}"> \){r.status === 'done' ? 'Listo' : 'Marcar listo'}</button>
                         <button data-delete-req="${escapeHtml(r.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs text-red-400">Borrar</button>
                     </div>
                 </div>
@@ -1263,6 +1354,18 @@
             });
         }
 
+        // Sync search mobile ↔ desktop
+        const searchDesktop = document.getElementById('search-input');
+        const searchMobile = document.getElementById('search-input-mobile');
+        function onSearchInput(value) {
+            currentSearch = value.trim();
+            renderGames();
+            if (searchDesktop) searchDesktop.value = value;
+            if (searchMobile) searchMobile.value = value;
+        }
+        searchDesktop?.addEventListener('input', e => onSearchInput(e.target.value));
+        searchMobile?.addEventListener('input', e => onSearchInput(e.target.value));
+
         populateGenreSelect(document.getElementById('g-category').value);
         document.getElementById('g-category').addEventListener('change', e => populateGenreSelect(e.target.value));
 
@@ -1270,6 +1373,10 @@
         document.getElementById('btn-hero-upload').addEventListener('click', openUploadWindow);
         document.getElementById('btn-section-upload').addEventListener('click', openUploadWindow);
         document.getElementById('btn-profile-upload').addEventListener('click', openUploadWindow);
+        document.getElementById('btn-mobile-upload')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            openUploadWindow();
+        });
         document.getElementById('btn-back-portal').addEventListener('click', closeUploadWindow);
 
         document.querySelectorAll('.cat-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -1285,11 +1392,9 @@
             updateCategoryButtons();
             renderGames();
             document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('mobile-menu')?.classList.add('hidden');
         }));
-        document.getElementById('search-input').addEventListener('input', e => {
-            currentSearch = e.target.value.trim();
-            renderGames();
-        });
+
         document.getElementById('btn-mobile-menu').addEventListener('click', () => {
             document.getElementById('mobile-menu').classList.toggle('hidden');
         });
@@ -1303,18 +1408,8 @@
             openAuthModal('signin');
         });
 
-        document.getElementById('btn-close-game-modal').addEventListener('click', () => {
-            document.getElementById('game-modal').classList.add('hidden');
-            if (unsubscribeComments) {
-                unsubscribeComments();
-                unsubscribeComments = null;
-                subscribedGameId = null;
-            }
-        });
-        document.getElementById('btn-close-auth-modal').addEventListener('click', () => {
-            pendingUploadAfterLogin = false;
-            document.getElementById('auth-modal').classList.add('hidden');
-        });
+        document.getElementById('btn-close-game-modal').addEventListener('click', closeGameModal);
+        document.getElementById('btn-close-auth-modal').addEventListener('click', closeAuthModal);
         document.getElementById('mode-signin').addEventListener('click', () => setAuthMode('signin'));
         document.getElementById('mode-signup').addEventListener('click', () => setAuthMode('signup'));
         document.getElementById('btn-cancel-edit').addEventListener('click', resetGameForm);
