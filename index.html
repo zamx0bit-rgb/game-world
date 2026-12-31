@@ -109,7 +109,6 @@
         </div>
     </header>
 
-    <!-- VENTANA 1: PORTADA LIMPIA (SIN PAPEL APILADO) -->
     <main id="view-home" class="flex-grow flex items-center">
         <section class="w-full max-w-6xl mx-auto px-4 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 space-y-5">
@@ -165,7 +164,6 @@
         </section>
     </main>
 
-    <!-- BARRA DE NAVEGACIÓN ENTRE VENTANAS -->
     <div id="view-pager" class="hidden max-w-6xl w-full mx-auto px-4 pt-6 flex items-center justify-between gap-3">
         <button id="btn-prev-view" type="button" class="px-3.5 py-1.5 bg-surface hover:bg-surfaceHover border border-border rounded text-xs mono-data text-textMain btn-press">
             ← Atrás
@@ -176,7 +174,6 @@
         </button>
     </div>
 
-    <!-- VENTANA 2: DESCARGAR JUEGOS (CATÁLOGO) -->
     <section id="view-catalog" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 py-8">
         <div class="bg-surface border border-border rounded p-5 md:p-6 space-y-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-4">
@@ -208,7 +205,6 @@
         </div>
     </section>
 
-    <!-- VENTANA 3: TOP -->
     <section id="view-top" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 py-8">
         <div class="bg-surface border border-border rounded p-5 md:p-6 space-y-5">
             <div class="flex items-center justify-between gap-4 border-b border-border pb-4">
@@ -224,7 +220,6 @@
         </div>
     </section>
 
-    <!-- VENTANA 4: COMUNIDAD Y RANKING -->
     <section id="view-community" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 py-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div class="lg:col-span-8 bg-surface border border-border rounded p-5 md:p-6 space-y-5">
@@ -257,7 +252,6 @@
         </div>
     </section>
 
-    <!-- VENTANA 5: PEDIR JUEGO -->
     <section id="view-requests" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 py-8">
         <div class="bg-surface border border-border rounded overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div class="lg:col-span-5 p-6 md:p-8 bg-bg border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between gap-6">
@@ -307,7 +301,6 @@
         </div>
     </section>
 
-    <!-- VENTANA 6: RECARGAS Y CONTACTO -->
     <section id="view-support" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 py-8">
         <div class="bg-surface border border-border rounded p-6 md:p-8 space-y-6">
             <div class="space-y-1.5 border-b border-border pb-4">
@@ -331,7 +324,6 @@
         </div>
     </section>
 
-    <!-- VENTANA 7: SUBIR JUEGOS DE LA COMUNIDAD -->
     <section id="community-studio-view" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 py-8">
         <div class="bg-surface border border-border rounded overflow-hidden">
             <div class="px-5 py-4 border-b border-border flex items-center justify-between gap-4 bg-bg">
@@ -397,7 +389,6 @@
         </div>
     </footer>
 
-    <!-- MODAL JUEGO -->
     <div id="game-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-surface border border-border rounded w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div class="sticky top-0 bg-surface border-b border-border px-5 py-4 flex items-center justify-between gap-4 z-10">
@@ -452,7 +443,6 @@
         </div>
     </div>
 
-    <!-- MODAL INICIO DE SESIÓN / CUENTA + PANEL -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-surface border border-border rounded w-full max-w-4xl max-h-[92vh] overflow-y-auto">
             <div class="sticky top-0 bg-surface border-b border-border px-5 py-3.5 flex items-center justify-between gap-4 z-10">
@@ -1567,6 +1557,7 @@
 
         onSnapshot(gamesCol, snap => {
             allGames = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            window.allGames = allGames;
             renderTopGames();
             renderGames();
             renderAdminGames();
@@ -1587,6 +1578,85 @@
             allRequests = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             renderAdminRequests();
         });
+    </script>
+
+    <button id="gw-gemini-fab" type="button" aria-label="Abrir asistente de juegos"
+        class="fixed bottom-5 left-5 z-40 w-12 h-12 rounded-full bg-surface hover:bg-surfaceHover border border-border text-textMain shadow-lg flex items-center justify-center text-xs mono-data font-semibold">
+        GW
+    </button>
+
+    <div id="gw-gemini-panel" class="fixed bottom-20 left-5 z-50 hidden w-80 max-w-[calc(100vw-2.5rem)] bg-surface border border-border rounded overflow-hidden shadow-2xl">
+        <div class="px-4 py-3 bg-bg border-b border-border flex items-center justify-between gap-2">
+            <div>
+                <div class="text-xs font-semibold text-textMain">Asistente GAME WORLD</div>
+                <div class="text-[10px] mono-data text-textMuted">Solo juegos y ayuda del sitio</div>
+            </div>
+            <button id="gw-gemini-close" type="button" class="text-textMuted hover:text-textMain text-sm">✕</button>
+        </div>
+        <div id="gw-gemini-messages" class="p-3 h-60 overflow-y-auto space-y-2 text-xs">
+            <div class="bg-bg border border-border rounded p-2.5 text-textMuted">
+                Pregunta por juegos, ports, emuladores o cómo usar la página.
+            </div>
+        </div>
+        <form id="gw-gemini-form" class="p-2.5 border-t border-border bg-bg flex gap-2">
+            <input id="gw-gemini-input" type="text" required placeholder="Escribe tu duda..."
+                class="flex-1 bg-surface border border-border rounded px-2.5 py-1.5 text-xs text-textMain placeholder-textMuted focus:outline-none focus:border-textMain">
+            <button type="submit" class="px-3 py-1.5 bg-textMain text-bg font-semibold text-xs rounded">Enviar</button>
+        </form>
+    </div>
+
+    <script>
+    (() => {
+        const fab = document.getElementById('gw-gemini-fab');
+        const panel = document.getElementById('gw-gemini-panel');
+        const closeBtn = document.getElementById('gw-gemini-close');
+        const form = document.getElementById('gw-gemini-form');
+        const input = document.getElementById('gw-gemini-input');
+        const list = document.getElementById('gw-gemini-messages');
+        if (!fab || !panel || !form) return;
+
+        const addMsg = (text, who = 'bot') => {
+            const div = document.createElement('div');
+            div.className = who === 'user'
+                ? 'bg-surfaceHover border border-border rounded p-2.5 text-textMain ml-6'
+                : 'bg-bg border border-border rounded p-2.5 text-textMain mr-4 whitespace-pre-line';
+            div.textContent = text;
+            list.appendChild(div);
+            list.scrollTop = list.scrollHeight;
+        };
+
+        fab.addEventListener('click', () => panel.classList.toggle('hidden'));
+        closeBtn.addEventListener('click', () => panel.classList.add('hidden'));
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = input.value.trim();
+            if (!text) return;
+            addMsg(text, 'user');
+            input.value = '';
+            const pending = document.createElement('div');
+            pending.className = 'text-[11px] mono-data text-textMuted';
+            pending.textContent = 'Consultando...';
+            list.appendChild(pending);
+
+            try {
+                const titles = Array.isArray(window.allGames)
+                    ? window.allGames.slice(0, 40).map(g => `${g.title} (${g.category})`)
+                    : [];
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text, catalog: titles })
+                });
+                const data = await res.json();
+                pending.remove();
+                addMsg(data.reply || 'Solo puedo ayudar con juegos y funciones de GAME WORLD.');
+            } catch {
+                pending.remove();
+                addMsg('No se pudo conectar al asistente (revisa tu VPN o el endpoint /api/chat).');
+            }
+        });
+    })();
     </script>
 </body>
 </html>
