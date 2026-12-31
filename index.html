@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAME WORLD — Juegos, Ports y Emuladores</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bg: '#0d0f12',
+                        surface: '#151920',
+                        surfaceHover: '#1c212b',
+                        border: '#272e3a',
+                        textMain: '#e6edf3',
+                        textMuted: '#8b949e',
+                        accent: '#22c55e',
+                        accentDark: '#16a34a',
+                        amber: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0d0f12; color: #e6edf3; font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+        .mono-data { font-family: 'JetBrains Mono', monospace; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <header class="sticky top-0 z-40 bg-bg/95 backdrop-blur border-b border-border">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+            <a href="#inicio" class="flex items-center gap-2 font-bold text-lg tracking-tight text-textMain hover:text-white transition-colors shrink-0">
+                <span>GAME WORLD</span>
+                <span class="text-base" aria-hidden="true">🌎</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm text-textMuted">
+                <a href="#catalogo" class="hover:text-textMain transition-colors">Catálogo</a>
+                <a href="#pedir" class="hover:text-textMain transition-colors">Pedir</a>
+                <a href="#apoyar" class="hover:text-textMain transition-colors">Recargas</a>
+                <a href="#sobre" class="hover:text-textMain transition-colors">Contacto</a>
+            </nav>
+            <div class="flex items-center gap-2">
+                <button id="btn-open-admin" type="button" class="px-3 py-1.5 text-xs font-medium mono-data bg-surface hover:bg-surfaceHover border border-border rounded text-textMuted hover:text-textMain transition-colors flex items-center gap-1.5">
+                    <span id="admin-status-dot" class="w-1.5 h-1.5 rounded-full bg-textMuted"></span>
+                    <span id="admin-btn-label">Admin</span>
+                </button>
+                <button id="btn-mobile-menu" type="button" class="md:hidden p-2 text-textMuted hover:text-textMain rounded border border-transparent hover:border-border" aria-label="Abrir menú">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-surface px-4 py-3 flex flex-col gap-3 text-sm">
+            <a href="#catalogo" class="mobile-nav-link text-textMuted hover:text-textMain py-1">Catálogo</a>
+            <a href="#pedir" class="mobile-nav-link text-textMuted hover:text-textMain py-1">Pedir</a>
+            <a href="#apoyar" class="mobile-nav-link text-textMuted hover:text-textMain py-1">Recargas</a>
+            <a href="#sobre" class="mobile-nav-link text-textMuted hover:text-textMain py-1">Contacto</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <section id="inicio" class="border-b border-border bg-bg">
+            <div class="max-w-6xl mx-auto px-4 py-12 md:py-16">
+                <div class="max-w-2xl">
+                    <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-textMain mb-4">GAME WORLD</h1>
+                    <p class="text-base md:text-lg text-textMuted leading-relaxed mb-7">
+                        Juegos, ports, emuladores y guías probadas. Enlaces directos, sin acortadores ni anuncios.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="#catalogo" class="px-5 py-2.5 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded transition-colors">Ver catálogo</a>
+                        <a href="https://chat.whatsapp.com/FDEWdSjmVAmCMFR1VxuvPx?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-surface hover:bg-surfaceHover border border-border text-textMain font-medium text-sm rounded transition-colors">Grupo de WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalogo" class="max-w-6xl mx-auto px-4 py-12 border-b border-border">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-bold text-textMain tracking-tight">Catálogo</h2>
+                    <p class="text-sm text-textMuted mt-1">Subidas directas de la comunidad.</p>
+                </div>
+                <div class="w-full md:w-72">
+                    <input id="search-input" type="text" placeholder="Buscar por nombre..." class="w-full bg-surface border border-border rounded px-3 py-2 text-sm text-textMain placeholder-textMuted focus:outline-none focus:border-accent transition-colors">
+                </div>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6" id="category-filters">
+                <button data-category="Todos" type="button" class="cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-accent bg-accent/10 text-accent shrink-0 transition-colors">Todos</button>
+                <button data-category="Ports" type="button" class="cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 transition-colors">Ports</button>
+                <button data-category="Android" type="button" class="cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 transition-colors">Android</button>
+                <button data-category="PC" type="button" class="cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 transition-colors">PC</button>
+                <button data-category="Emuladores" type="button" class="cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 transition-colors">Emuladores</button>
+            </div>
+            <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="col-span-full py-12 text-center text-sm text-textMuted border border-dashed border-border rounded">Cargando...</div>
+            </div>
+        </section>
+
+        <section id="pedir" class="max-w-6xl mx-auto px-4 py-12 border-b border-border">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5">
+                    <h2 class="text-xl md:text-2xl font-bold text-textMain tracking-tight mb-2">Pedir un juego</h2>
+                    <p class="text-sm text-textMuted leading-relaxed">Si buscas algún port, APK, juego de PC o emulador, déjalo aquí y lo reviso.</p>
+                </div>
+                <div class="lg:col-span-7">
+                    <form id="request-form" class="bg-surface border border-border rounded p-5 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="req-user" class="block text-xs font-medium text-textMuted mb-1.5">Nombre o apodo</label>
+                                <input id="req-user" type="text" required placeholder="Ej: Carlos" class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain">
+                            </div>
+                            <div>
+                                <label for="req-platform" class="block text-xs font-medium text-textMuted mb-1.5">Plataforma</label>
+                                <select id="req-platform" required class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain">
+                                    <option value="Android">Android</option>
+                                    <option value="PC">PC</option>
+                                    <option value="Port">Port</option>
+                                    <option value="Emulador">Emulador</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="req-game" class="block text-xs font-medium text-textMuted mb-1.5">Juego</label>
+                            <input id="req-game" type="text" required class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain">
+                        </div>
+                        <div>
+                            <label for="req-details" class="block text-xs font-medium text-textMuted mb-1.5">Detalles (opcional)</label>
+                            <textarea id="req-details" rows="3" class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain resize-none"></textarea>
+                        </div>
+                        <button type="submit" id="req-submit-btn" class="px-5 py-2.5 bg-accent hover:bg-accentDark text-[#052e16] font-semibold text-sm rounded transition-colors">Enviar petición</button>
+                        <div id="request-confirmation" class="hidden mt-4 p-4 bg-bg border border-accent/40 rounded space-y-3">
+                            <p class="text-sm text-accent font-medium">Listo, quedó registrada.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <a id="req-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-surface border border-border rounded text-xs font-medium text-textMain">Mandar por WhatsApp</a>
+                                <a id="req-mail-link" href="#" class="px-3.5 py-2 bg-surface border border-border rounded text-xs font-medium text-textMain">Mandar por correo</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="apoyar" class="max-w-6xl mx-auto px-4 py-12 border-b border-border">
+            <h2 class="text-xl md:text-2xl font-bold text-textMain tracking-tight mb-2">Recargas y apoyo</h2>
+            <p class="text-sm text-textMuted mb-6">Si quieres apoyar el proyecto con una recarga nacional o internacional.</p>
+            <div class="bg-surface border border-border rounded p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs mono-data text-amber uppercase font-medium">Cubacel</span>
+                    <div class="text-2xl font-bold mono-data text-textMain mt-1">+53 53265574</div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button id="btn-copy-phone" type="button" class="px-4 py-2 bg-bg border border-border rounded text-sm font-medium text-textMain">Copiar número</button>
+                    <a href="https://wa.me/5353265574?text=Hola%2C%20te%20escribo%20desde%20GAME%20WORLD%20por%20una%20recarga." target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-amber text-[#1c1917] font-semibold text-sm rounded">Escribir por WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="max-w-6xl mx-auto px-4 py-12">
+            <h2 class="text-xl md:text-2xl font-bold text-textMain tracking-tight mb-3">Contacto</h2>
+            <p class="text-sm text-textMuted">Teléfono: <span class="mono-data text-textMain">+53 53265574</span> · Correo: <span class="mono-data text-textMain">zamx0.bit@gmail.com</span></p>
+        </section>
+    </main>
+
+    <div id="game-modal" class="fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-surface border border-border rounded w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-surface border-b border-border px-5 py-4 flex items-center justify-between gap-4">
+                <h3 id="modal-game-title" class="text-lg font-bold text-textMain truncate">Título</h3>
+                <button id="btn-close-game-modal" type="button" class="text-textMuted hover:text-textMain">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div id="modal-game-cover-container" class="w-full h-48 bg-bg border border-border rounded overflow-hidden flex items-center justify-center"></div>
+                <div class="flex flex-wrap gap-2 text-xs mono-data">
+                    <span id="modal-game-category" class="px-2 py-0.5 bg-bg border border-border rounded text-accent"></span>
+                    <span id="modal-game-size" class="px-2 py-0.5 bg-bg border border-border rounded text-textMain"></span>
+                    <span id="modal-game-date" class="px-2 py-0.5 bg-bg border border-border rounded text-textMuted"></span>
+                </div>
+                <p id="modal-game-desc" class="text-sm text-textMain whitespace-pre-line"></p>
+                <p id="modal-game-reqs" class="text-sm text-textMain bg-bg border border-border rounded p-3 whitespace-pre-line"></p>
+                <p id="modal-game-guide" class="text-sm text-textMuted whitespace-pre-line"></p>
+                <div id="modal-note-wrapper" class="hidden p-4 bg-bg border border-amber/30 rounded space-y-2">
+                    <p id="modal-game-note" class="text-sm text-textMain whitespace-pre-line"></p>
+                    <div id="admin-inline-note-box" class="hidden pt-2 border-t border-border space-y-2">
+                        <textarea id="admin-inline-note-input" rows="2" class="w-full bg-surface border border-border rounded px-3 py-1.5 text-xs text-textMain"></textarea>
+                        <button id="btn-save-inline-note" type="button" class="px-3 py-1 bg-amber text-[#1c1917] font-semibold text-xs rounded">Guardar nota</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-3 border-t border-border pt-3">
+                    <span id="modal-game-server" class="text-xs mono-data text-textMuted"></span>
+                    <a id="modal-game-download" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-accent text-[#052e16] font-semibold text-sm rounded">Descargar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-surface border border-border rounded w-full max-w-4xl max-h-[92vh] overflow-y-auto">
+            <div class="sticky top-0 bg-surface border-b border-border px-5 py-3.5 flex items-center justify-between gap-4 z-10">
+                <h3 class="text-base font-bold text-textMain">Admin</h3>
+                <div class="flex items-center gap-2">
+                    <button id="btn-admin-logout" type="button" class="hidden px-3 py-1 text-xs mono-data bg-bg border border-border rounded text-textMuted">Salir</button>
+                    <button id="btn-close-admin-modal" type="button" class="text-textMuted hover:text-textMain">✕</button>
+                </div>
+            </div>
+            <div id="admin-login-view" class="p-6 max-w-md mx-auto">
+                <form id="admin-login-form" class="space-y-4">
+                    <input id="admin-email" type="email" required value="zamx0.bit@gmail.com" class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain">
+                    <input id="admin-password" type="password" required placeholder="Contraseña" class="w-full bg-bg border border-border rounded px-3 py-2 text-sm text-textMain">
+                    <p id="admin-auth-error" class="hidden text-xs text-red-400 bg-red-950/40 border border-red-900/50 rounded p-2"></p>
+                    <div class="flex gap-2">
+                        <button type="submit" id="btn-admin-signin" class="flex-1 px-4 py-2 bg-accent text-[#052e16] font-semibold text-sm rounded">Entrar</button>
+                        <button type="button" id="btn-admin-register" class="px-4 py-2 bg-bg border border-border text-textMuted text-xs font-medium rounded">Crear cuenta</button>
+                    </div>
+                </form>
+            </div>
+            <div id="admin-dashboard-view" class="hidden p-5 space-y-5">
+                <div class="flex border-b border-border gap-4">
+                    <button id="tab-games" type="button" class="pb-2.5 text-sm font-medium border-b-2 border-accent text-textMain">Juegos</button>
+                    <button id="tab-requests" type="button" class="pb-2.5 text-sm font-medium border-b-2 border-transparent text-textMuted flex items-center gap-2">
+                        <span>Peticiones</span>
+                        <span id="pending-count-badge" class="px-1.5 py-0.5 text-[10px] mono-data bg-amber/20 text-amber rounded">0</span>
+                    </button>
+                </div>
+                <div id="panel-games" class="space-y-6">
+                    <form id="admin-game-form" class="bg-bg border border-border rounded p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 id="game-form-title" class="text-sm font-semibold text-textMain">Publicar juego</h4>
+                            <button id="btn-cancel-edit" type="button" class="hidden text-xs text-textMuted">Cancelar</button>
+                        </div>
+                        <input id="edit-game-id" type="hidden">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input id="g-title" type="text" required placeholder="Título" class="sm:col-span-2 bg-surface border border-border rounded px-3 py-1.5 text-sm text-textMain">
+                            <select id="g-category" required class="bg-surface border border-border rounded px-3 py-1.5 text-sm text-textMain">
+                                <option value="Ports">Ports</option>
+                                <option value="Android">Android</option>
+                                <option value="PC">PC</option>
+                                <option value="Emuladores">Emuladores</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input id="g-size" type="text" required placeholder="Peso (ej: 1.5 GB)" class="bg-surface border border-border rounded px-3 py-1.5 text-sm mono-data text-textMain">
+                            <input id="g-link" type="url" required placeholder="Enlace directo" class="sm:col-span-2 bg-surface border border-border rounded px-3 py-1.5 text-sm text-textMain">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input id="g-cover" type="url" placeholder="URL de portada (opcional)" class="bg-surface border border-border rounded px-3 py-1.5 text-sm text-textMain">
+                            <input id="g-reqs" type="text" required placeholder="Requisitos" class="bg-surface border border-border rounded px-3 py-1.5 text-sm text-textMain">
+                        </div>
+                        <textarea id="g-desc" rows="2" required placeholder="Descripción" class="w-full bg-surface border border-border rounded px-3 py-1.5 text-sm text-textMain"></textarea>
+                        <textarea id="g-guide" rows="2" placeholder="Guía de instalación" class="w-full bg-surface border border-border rounded px-3 py-1.5 text-sm text-textMain"></textarea>
+                        <input id="g-note" type="text" placeholder="Nota privada (solo admin)" class="w-full bg-surface border border-border rounded px-3 py-1.5 text-sm text-textMain">
+                        <button type="submit" id="btn-save-game" class="px-5 py-2 bg-accent text-[#052e16] font-semibold text-sm rounded">Guardar</button>
+                    </form>
+                    <div id="admin-games-list" class="space-y-2"></div>
+                </div>
+                <div id="panel-requests" class="hidden space-y-3">
+                    <div id="admin-requests-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAtg-mMdsPJRfrSO4P2U4liLerIrRiYn60",
+            authDomain: "game-world-81ae2.firebaseapp.com",
+            projectId: "game-world-81ae2",
+            storageBucket: "game-world-81ae2.firebasestorage.app",
+            messagingSenderId: "550468077211",
+            appId: "1:550468077211:web:5b3a77c013fd790fa9e83e",
+            measurementId: "G-M3GRPS7NSY"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const gamesCol = collection(db, 'games');
+        const requestsCol = collection(db, 'requests');
+
+        const OWNER_EMAIL = 'zamx0.bit@gmail.com';
+        const WHATSAPP_NUMBER = '5353265574';
+
+        let allGames = [];
+        let allRequests = [];
+        let currentCategory = 'Todos';
+        let currentSearch = '';
+        let activeGameId = null;
+        let isAdminLoggedIn = false;
+
+        function escapeHtml(value = '') {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeUrl(url = '') {
+            try {
+                const parsed = new URL(url);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+            } catch {}
+            return '#';
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderColor = type === 'error' ? 'border-red-500/60' : type === 'amber' ? 'border-amber/60' : 'border-accent/60';
+            const textColor = type === 'error' ? 'text-red-300' : type === 'amber' ? 'text-amber' : 'text-accent';
+            toast.className = `pointer-events-auto bg-surface border ${borderColor} rounded px-4 py-2.5 text-xs font-medium ${textColor} shadow-lg`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3200);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard?.writeText(text).catch(() => {});
+        }
+
+        function detectServer(url) {
+            if (!url) return 'Enlace directo';
+            const lower = url.toLowerCase();
+            if (lower.includes('mediafire')) return 'MediaFire';
+            if (lower.includes('gofile')) return 'Gofile';
+            if (lower.includes('mega.nz')) return 'Mega';
+            return 'Enlace directo';
+        }
+
+        function updateCategoryButtons() {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const active = btn.dataset.category === currentCategory;
+                btn.className = active
+                    ? 'cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-accent bg-accent/10 text-accent shrink-0 transition-colors'
+                    : 'cat-btn px-3.5 py-1.5 text-xs font-medium rounded border border-border bg-surface text-textMuted hover:text-textMain shrink-0 transition-colors';
+            });
+        }
+
+        function renderGames() {
+            const grid = document.getElementById('games-grid');
+            const filtered = allGames.filter(g => (currentCategory === 'Todos' || g.category === currentCategory) && (g.title || '').toLowerCase().includes(currentSearch.toLowerCase()));
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-textMuted border border-dashed border-border rounded">Sin resultados.</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(game => {
+                const safeCover = sanitizeUrl(game.cover);
+                const hasCover = safeCover !== '#';
+                return `
+                    <article class="bg-surface border border-border rounded overflow-hidden flex flex-col">
+                        <div class="w-full h-36 bg-bg flex items-center justify-center border-b border-border">
+                            ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">` : `<span class="mono-data text-xs uppercase text-textMuted">${escapeHtml(game.category)}</span>`}
+                        </div>
+                        <div class="p-4 flex flex-col flex-grow">
+                            <div class="flex justify-between text-[11px] mono-data mb-2"><span class="text-accent">${escapeHtml(game.category)}</span><span class="text-textMuted">${escapeHtml(game.size)}</span></div>
+                            <h3 class="font-semibold text-textMain text-base mb-3">${escapeHtml(game.title)}</h3>
+                            <button data-open-game="${escapeHtml(game.id)}" type="button" class="mt-auto w-full py-2 px-3 bg-bg hover:bg-surfaceHover border border-border rounded text-xs font-medium text-textMain">Abrir</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            grid.querySelectorAll('[data-open-game]').forEach(btn => btn.addEventListener('click', () => openGameModal(btn.dataset.openGame)));
+        }
+
+        function openGameModal(id) {
+            const game = allGames.find(g => g.id === id);
+            if (!game) return;
+            activeGameId = id;
+            document.getElementById('modal-game-title').textContent = game.title || '';
+            document.getElementById('modal-game-category').textContent = game.category || '';
+            document.getElementById('modal-game-size').textContent = game.size || '';
+            document.getElementById('modal-game-date').textContent = game.date || '';
+            document.getElementById('modal-game-desc').textContent = game.description || '';
+            document.getElementById('modal-game-reqs').textContent = game.reqs || '';
+            document.getElementById('modal-game-guide').textContent = game.guide || '';
+            document.getElementById('modal-game-server').textContent = detectServer(game.link);
+            document.getElementById('modal-game-download').href = sanitizeUrl(game.link);
+
+            const coverBox = document.getElementById('modal-game-cover-container');
+            const safeCover = sanitizeUrl(game.cover);
+            coverBox.innerHTML = safeCover !== '#'
+                ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">`
+                : `<span class="mono-data text-xs uppercase text-textMuted">${escapeHtml(game.category || '')}</span>`;
+
+            const noteWrapper = document.getElementById('modal-note-wrapper');
+            const inlineBox = document.getElementById('admin-inline-note-box');
+            if (isAdminLoggedIn) {
+                noteWrapper.classList.remove('hidden');
+                inlineBox.classList.remove('hidden');
+                document.getElementById('modal-game-note').textContent = game.note || 'Sin nota.';
+                document.getElementById('admin-inline-note-input').value = game.note || '';
+            } else {
+                noteWrapper.classList.add('hidden');
+                inlineBox.classList.add('hidden');
+            }
+            document.getElementById('game-modal').classList.remove('hidden');
+        }
+
+        function renderAdminGames() {
+            const list = document.getElementById('admin-games-list');
+            list.innerHTML = allGames.map(g => `
+                <div class="bg-bg border border-border rounded p-3 flex items-center justify-between gap-3">
+                    <div><div class="text-sm font-medium text-textMain">${escapeHtml(g.title)}</div><div class="text-xs mono-data text-textMuted">${escapeHtml(g.category)} · ${escapeHtml(g.size)}</div></div>
+                    <div class="flex gap-2">
+                        <button data-edit-game="${escapeHtml(g.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs text-textMain">Editar</button>
+                        <button data-delete-game="${escapeHtml(g.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs text-red-400">Borrar</button>
+                    </div>
+                </div>
+            `).join('');
+            list.querySelectorAll('[data-edit-game]').forEach(btn => btn.addEventListener('click', () => {
+                const g = allGames.find(x => x.id === btn.dataset.editGame);
+                if (!g) return;
+                document.getElementById('edit-game-id').value = g.id;
+                document.getElementById('g-title').value = g.title || '';
+                document.getElementById('g-category').value = g.category || 'Ports';
+                document.getElementById('g-size').value = g.size || '';
+                document.getElementById('g-link').value = g.link || '';
+                document.getElementById('g-cover').value = g.cover || '';
+                document.getElementById('g-reqs').value = g.reqs || '';
+                document.getElementById('g-desc').value = g.description || '';
+                document.getElementById('g-guide').value = g.guide || '';
+                document.getElementById('g-note').value = g.note || '';
+                document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            }));
+            list.querySelectorAll('[data-delete-game]').forEach(btn => btn.addEventListener('click', async () => {
+                await deleteDoc(doc(gamesCol, btn.dataset.deleteGame));
+                showToast('Borrado');
+            }));
+        }
+
+        function renderAdminRequests() {
+            const list = document.getElementById('admin-requests-list');
+            document.getElementById('pending-count-badge').textContent = allRequests.filter(r => r.status !== 'Subido').length;
+            list.innerHTML = allRequests.map(req => {
+                const waText = encodeURIComponent(`Hola ${req.user || ''}, sobre tu petición en GAME WORLD (${req.game || ''}): `);
+                return `
+                    <div class="bg-bg border border-border rounded p-4 space-y-2">
+                        <div class="flex justify-between"><span class="text-sm font-semibold text-textMain">${escapeHtml(req.game)} (${escapeHtml(req.platform)})</span><span class="text-xs mono-data text-amber">${escapeHtml(req.status || 'Pendiente')}</span></div>
+                        <div class="text-xs text-textMuted">${escapeHtml(req.user)} · ${escapeHtml(req.date || '')}</div>
+                        ${req.details ? `<p class="text-xs text-textMain">${escapeHtml(req.details)}</p>` : ''}
+                        <div class="flex gap-2 pt-1">
+                            <button data-toggle-req="${escapeHtml(req.id)}" data-status="${escapeHtml(req.status || 'Pendiente')}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs text-textMain">Cambiar estado</button>
+                            <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 bg-surface border border-border rounded text-xs text-accent">WhatsApp</a>
+                            <button data-delete-req="${escapeHtml(req.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded text-xs text-red-400">Borrar</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            list.querySelectorAll('[data-toggle-req]').forEach(btn => btn.addEventListener('click', async () => {
+                const next = btn.dataset.status === 'Subido' ? 'Pendiente' : 'Subido';
+                await updateDoc(doc(requestsCol, btn.dataset.toggleReq), { status: next });
+            }));
+            list.querySelectorAll('[data-delete-req]').forEach(btn => btn.addEventListener('click', async () => {
+                await deleteDoc(doc(requestsCol, btn.dataset.deleteReq));
+            }));
+        }
+
+        onSnapshot(gamesCol, snap => {
+            allGames = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderGames();
+            renderAdminGames();
+        }, () => showToast('Error leyendo games', 'error'));
+
+        onAuthStateChanged(auth, user => {
+            isAdminLoggedIn = Boolean(user && user.email && user.email.toLowerCase() === OWNER_EMAIL);
+            document.getElementById('admin-status-dot').className = `w-1.5 h-1.5 rounded-full ${isAdminLoggedIn ? 'bg-accent' : 'bg-textMuted'}`;
+            document.getElementById('admin-btn-label').textContent = isAdminLoggedIn ? 'Panel' : 'Admin';
+            document.getElementById('admin-login-view').classList.toggle('hidden', isAdminLoggedIn);
+            document.getElementById('admin-dashboard-view').classList.toggle('hidden', !isAdminLoggedIn);
+            document.getElementById('btn-admin-logout').classList.toggle('hidden', !isAdminLoggedIn);
+            if (isAdminLoggedIn) {
+                onSnapshot(requestsCol, snap => {
+                    allRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderAdminRequests();
+                });
+            }
+        });
+
+        document.getElementById('btn-mobile-menu').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
+        document.getElementById('search-input').addEventListener('input', e => { currentSearch = e.target.value; renderGames(); });
+        document.querySelectorAll('.cat-btn').forEach(btn => btn.addEventListener('click', () => {
+            currentCategory = btn.dataset.category;
+            updateCategoryButtons();
+            renderGames();
+        }));
+        document.getElementById('btn-copy-phone').addEventListener('click', () => { copyToClipboard('+5353265574'); showToast('Copiado', 'amber'); });
+        document.getElementById('btn-close-game-modal').addEventListener('click', () => document.getElementById('game-modal').classList.add('hidden'));
+        document.getElementById('btn-open-admin').addEventListener('click', () => document.getElementById('admin-modal').classList.remove('hidden'));
+        document.getElementById('btn-close-admin-modal').addEventListener('click', () => document.getElementById('admin-modal').classList.add('hidden'));
+        document.getElementById('tab-games').addEventListener('click', () => { document.getElementById('panel-games').classList.remove('hidden'); document.getElementById('panel-requests').classList.add('hidden'); });
+        document.getElementById('tab-requests').addEventListener('click', () => { document.getElementById('panel-requests').classList.remove('hidden'); document.getElementById('panel-games').classList.add('hidden'); });
+
+        document.getElementById('request-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const user = document.getElementById('req-user').value.trim();
+            const platform = document.getElementById('req-platform').value;
+            const game = document.getElementById('req-game').value.trim();
+            const details = document.getElementById('req-details').value.trim();
+            await addDoc(requestsCol, { user, platform, game, details, date: new Date().toISOString().split('T')[0], status: 'Pendiente' });
+            const msg = `Hola, soy ${user}. Pido: ${game} (${platform}). ${details}`;
+            document.getElementById('req-wa-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            document.getElementById('req-mail-link').href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent('Petición: ' + game)}&body=${encodeURIComponent(msg)}`;
+            document.getElementById('request-confirmation').classList.remove('hidden');
+            e.target.reset();
+            showToast('Enviado');
+        });
+
+        document.getElementById('admin-login-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const err = document.getElementById('admin-auth-error');
+            err.classList.add('hidden');
+            try {
+                await signInWithEmailAndPassword(auth, document.getElementById('admin-email').value.trim(), document.getElementById('admin-password').value);
+            } catch {
+                err.textContent = 'No se pudo iniciar sesión.';
+                err.classList.remove('hidden');
+            }
+        });
+        document.getElementById('btn-admin-register').addEventListener('click', async () => {
+            const email = document.getElementById('admin-email').value.trim();
+            const pass = document.getElementById('admin-password').value;
+            const err = document.getElementById('admin-auth-error');
+            err.classList.add('hidden');
+            if (email.toLowerCase() !== OWNER_EMAIL) {
+                err.textContent = 'Solo el correo del administrador puede crear cuenta.';
+                err.classList.remove('hidden');
+                return;
+            }
+            try {
+                await createUserWithEmailAndPassword(auth, email, pass);
+            } catch {
+                err.textContent = 'No se pudo crear la cuenta.';
+                err.classList.remove('hidden');
+            }
+        });
+        document.getElementById('btn-admin-logout').addEventListener('click', () => signOut(auth));
+
+        document.getElementById('admin-game-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const id = document.getElementById('edit-game-id').value;
+            const payload = {
+                title: document.getElementById('g-title').value.trim(),
+                category: document.getElementById('g-category').value,
+                size: document.getElementById('g-size').value.trim(),
+                link: document.getElementById('g-link').value.trim(),
+                cover: document.getElementById('g-cover').value.trim(),
+                reqs: document.getElementById('g-reqs').value.trim(),
+                description: document.getElementById('g-desc').value.trim(),
+                guide: document.getElementById('g-guide').value.trim(),
+                note: document.getElementById('g-note').value.trim(),
+                date: new Date().toISOString().split('T')[0]
+            };
+            if (id) await updateDoc(doc(gamesCol, id), payload);
+            else await addDoc(gamesCol, payload);
+            e.target.reset();
+            document.getElementById('edit-game-id').value = '';
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+            showToast('Guardado');
+        });
+        document.getElementById('btn-cancel-edit').addEventListener('click', () => {
+            document.getElementById('admin-game-form').reset();
+            document.getElementById('edit-game-id').value = '';
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+        });
+        document.getElementById('btn-save-inline-note').addEventListener('click', async () => {
+            if (!activeGameId || !isAdminLoggedIn) return;
+            const note = document.getElementById('admin-inline-note-input').value.trim();
+            await updateDoc(doc(gamesCol, activeGameId), { note });
+            document.getElementById('modal-game-note').textContent = note;
+            showToast('Nota guardada', 'amber');
+        });
+    </script>
+</body>
+</html>
