@@ -38,8 +38,16 @@
         .mono-data { font-family: 'JetBrains Mono', monospace; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .poster-scrim { background: linear-gradient(180deg, rgba(12,15,19,0.86) 0%, rgba(12,15,19,0.08) 45%, rgba(12,15,19,0.95) 100%); }
-        .hero-glow { background: radial-gradient(circle at 12% 18%, rgba(34, 197, 94, 0.14), transparent 52%), radial-gradient(circle at 88% 30%, rgba(245, 158, 11, 0.08), transparent 45%); }
+        .poster-scrim { background: linear-gradient(180deg, rgba(12,15,19,0.88) 0%, rgba(12,15,19,0.06) 45%, rgba(12,15,19,0.96) 100%); }
+        .hero-glow {
+            background:
+                radial-gradient(circle at 12% 18%, rgba(34, 197, 94, 0.16), transparent 52%),
+                radial-gradient(circle at 88% 30%, rgba(245, 158, 11, 0.10), transparent 45%);
+        }
+        .atm-android { background: linear-gradient(135deg, rgba(34,197,94,0.18), rgba(20,25,32,0.95)); }
+        .atm-pc { background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(20,25,32,0.95)); }
+        .atm-ports { background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(20,25,32,0.95)); }
+        .atm-emu { background: linear-gradient(135deg, rgba(168,85,247,0.16), rgba(20,25,32,0.95)); }
 
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(10px); }
@@ -142,7 +150,7 @@
                         <a href="https://chat.whatsapp.com/FDEWdSjmVAmCMFR1VxuvPx?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-surface hover:bg-surfaceHover border border-border text-textMain font-medium text-sm rounded btn-press">Grupo de WhatsApp</a>
                     </div>
                 </div>
-                <div class="lg:col-span-5">
+                <div class="lg:col-span-5 space-y-3">
                     <div class="relative rounded-lg overflow-hidden border border-border bg-surface shadow-2xl aspect-[16/10] card-lift">
                         <img
                             src="https://github.com/zamx0bit-rgb/game-world/blob/main/b0057013-704d-4664-82da-13b1db701b17.jpg?raw=true"
@@ -150,6 +158,24 @@
                             class="w-full h-full object-cover"
                             onerror="this.parentElement.innerHTML='<div class=&quot;w-full h-full flex items-center justify-center mono-data text-xs text-textMuted p-6 text-center&quot;>GAME WORLD</div>'"
                         >
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 text-[11px] mono-data">
+                        <button data-nav-cat="Android" type="button" class="atm-android border border-border hover:border-accent/60 rounded p-2 text-left card-lift">
+                            <div class="text-accent font-semibold">Android</div>
+                            <div class="text-textMuted text-[10px]">APKs</div>
+                        </button>
+                        <button data-nav-cat="PC" type="button" class="atm-pc border border-border hover:border-sky-400/60 rounded p-2 text-left card-lift">
+                            <div class="text-sky-300 font-semibold">PC</div>
+                            <div class="text-textMuted text-[10px]">Repacks</div>
+                        </button>
+                        <button data-nav-cat="Ports" type="button" class="atm-ports border border-border hover:border-amber/60 rounded p-2 text-left card-lift">
+                            <div class="text-amber font-semibold">Ports</div>
+                            <div class="text-textMuted text-[10px]">Mods</div>
+                        </button>
+                        <button data-nav-cat="Emuladores" type="button" class="atm-emu border border-border hover:border-purple-400/60 rounded p-2 text-left card-lift">
+                            <div class="text-purple-300 font-semibold">Emuladores</div>
+                            <div class="text-textMuted text-[10px]">Núcleos</div>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -553,7 +579,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, increment, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, increment, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAtg-mMdsPJRfrSO4P2U4liLerIrRiYn60",
@@ -616,6 +642,13 @@
             return '#';
         }
 
+        function atmosphereClass(category = '') {
+            if (category === 'PC') return 'atm-pc';
+            if (category === 'Ports') return 'atm-ports';
+            if (category === 'Emuladores') return 'atm-emu';
+            return 'atm-android';
+        }
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -638,6 +671,21 @@
             if (lower.includes('gofile')) return 'Gofile';
             if (lower.includes('mega.nz')) return 'Mega';
             return 'Enlace directo';
+        }
+
+        function getDownloadKey(source, gameId) {
+            const actor = currentUser ? `uid_${currentUser.uid}` : 'anon';
+            return `gw_dl_${source}_${gameId}_${actor}`;
+        }
+
+        function hasAlreadyDownloaded(source, gameId) {
+            if (localStorage.getItem(getDownloadKey(source, gameId)) === '1') return true;
+            if (currentUser && localStorage.getItem(`gw_dl_${source}_${gameId}_uid_${currentUser.uid}`) === '1') return true;
+            return false;
+        }
+
+        function markAsDownloaded(source, gameId) {
+            localStorage.setItem(getDownloadKey(source, gameId), '1');
         }
 
         function openUploadWindow() {
@@ -742,7 +790,7 @@
                 const hasCover = safeCover !== '#';
                 const badgeText = game.badge || game.genre || game.size || '';
                 return `
-                    <button data-open-game="${escapeHtml(game.id)}" data-source="games" type="button" class="group relative aspect-[3/4] bg-surface border border-border hover:border-accent/60 rounded overflow-hidden text-left card-lift">
+                    <button data-open-game="${escapeHtml(game.id)}" data-source="games" type="button" class="group relative aspect-[3/4] ${atmosphereClass(game.category)} border border-border hover:border-accent/60 rounded overflow-hidden text-left card-lift">
                         ${hasCover
                             ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">`
                             : `<div class="w-full h-full flex items-center justify-center p-2 text-center mono-data text-[11px] uppercase text-textMuted">${escapeHtml(game.category)}</div>`}
@@ -788,7 +836,7 @@
                 const downloads = Number(game.downloads || 0);
                 return `
                     <article class="bg-surface border border-border hover:bg-surfaceHover/60 rounded overflow-hidden flex flex-col card-lift">
-                        <div class="relative aspect-[4/3] bg-bg flex items-center justify-center border-b border-border overflow-hidden">
+                        <div class="relative aspect-[4/3] ${atmosphereClass(game.category)} flex items-center justify-center border-b border-border overflow-hidden">
                             ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">` : `<span class="mono-data text-xs uppercase text-textMuted">${escapeHtml(game.category)}</span>`}
                             ${badgeText ? `<span class="absolute top-2 right-2 px-1.5 py-0.5 text-[10px] mono-data font-medium bg-bg/90 border border-border rounded text-amber">${escapeHtml(badgeText)}</span>` : ''}
                         </div>
@@ -819,7 +867,7 @@
                     const hasCover = safeCover !== '#';
                     return `
                         <article class="bg-surface border border-border rounded overflow-hidden flex flex-col card-lift">
-                            <div class="h-32 bg-bg border-b border-border overflow-hidden flex items-center justify-center">
+                            <div class="h-32 ${atmosphereClass(item.category)} border-b border-border overflow-hidden flex items-center justify-center">
                                 ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover">` : `<span class="mono-data text-xs uppercase text-textMuted">${escapeHtml(item.category)}</span>`}
                             </div>
                             <div class="p-3.5 flex flex-col flex-grow gap-2">
@@ -988,6 +1036,7 @@
             document.getElementById('modal-game-download').href = sanitizeUrl(game.link);
 
             const coverBox = document.getElementById('modal-game-cover-container');
+            coverBox.className = `w-full h-56 ${atmosphereClass(game.category)} border border-border rounded overflow-hidden flex items-center justify-center`;
             const safeCover = sanitizeUrl(game.cover);
             coverBox.innerHTML = safeCover !== '#'
                 ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">`
@@ -1036,10 +1085,33 @@
 
         document.getElementById('modal-game-download').addEventListener('click', async () => {
             if (!activeGameId) return;
+            const source = activeSource;
+            const gameId = activeGameId;
+
+            if (hasAlreadyDownloaded(source, gameId)) {
+                showToast('Ya se contó tu descarga en este juego.', 'amber');
+                return;
+            }
+
+            markAsDownloaded(source, gameId);
+
             try {
-                const targetCol = activeSource === 'community' ? submissionsCol : gamesCol;
-                await updateDoc(doc(targetCol, activeGameId), { downloads: increment(1) });
-            } catch {}
+                const targetCol = source === 'community' ? submissionsCol : gamesCol;
+                if (currentUser) {
+                    const receiptRef = doc(db, 'download_receipts', `${source}_${gameId}_${currentUser.uid}`);
+                    await setDoc(receiptRef, {
+                        source,
+                        gameId,
+                        uid: currentUser.uid,
+                        createdAt: Date.now()
+                    });
+                }
+                await updateDoc(doc(targetCol, gameId), { downloads: increment(1) });
+            } catch (err) {
+                if (err?.code !== 'permission-denied') {
+                    localStorage.removeItem(getDownloadKey(source, gameId));
+                }
+            }
         });
 
         function resetGameForm() {
