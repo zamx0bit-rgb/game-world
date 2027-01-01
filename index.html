@@ -61,7 +61,6 @@
 <body class="min-h-screen flex flex-col">
     <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-    <!-- Barra superior estilo referencia -->
     <header class="sticky top-0 z-40 bg-[#0d0d0d] border-b border-border">
         <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
             <button id="btn-logo-home" type="button" class="flex items-center gap-2.5 font-extrabold tracking-tight text-base sm:text-lg text-white shrink-0">
@@ -69,7 +68,7 @@
                     src="https://github.com/zamx0bit-rgb/game-world/blob/main/b0057013-704d-4664-82da-13b1db701b17.jpg?raw=true"
                     alt="Logo GAME WORLD"
                     class="w-7 h-7 rounded-sm object-cover border border-border shrink-0"
-                    onerror="this.style.display='none'"
+                    onerror="this.classList.add('hidden')"
                 >
                 <span>GAME<span class="text-crimson">WORLD</span></span>
             </button>
@@ -111,7 +110,6 @@
             </div>
         </div>
 
-        <!-- Franja roja de navegación -->
         <div class="bg-crimson border-t border-crimsonDark">
             <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar text-xs font-medium text-white">
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -129,7 +127,6 @@
             </div>
         </div>
 
-        <!-- Menú desplegable móvil -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-surface px-4 py-3 flex flex-col divide-y divide-border/70 text-sm font-medium text-center">
             <button data-view="home" type="button" class="mobile-nav-link py-2.5 text-white hover:text-crimson">Inicio</button>
             <button data-view="catalog" type="button" class="mobile-nav-link py-2.5 text-white hover:text-crimson">Catálogo</button>
@@ -141,7 +138,6 @@
         </div>
     </header>
 
-    <!-- HOME -->
     <main id="view-home" class="flex-grow">
         <section class="hero-banner-bg border-b border-border">
             <div class="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-4">
@@ -189,7 +185,6 @@
         </section>
     </main>
 
-    <!-- Paginador para secciones secundarias -->
     <div id="view-pager" class="hidden max-w-6xl w-full mx-auto px-4 pt-5 flex items-center justify-between gap-3">
         <button id="btn-prev-view" type="button" class="px-3 py-1 bg-surface hover:bg-surfaceHover border border-border rounded-sm text-xs mono-data text-textMuted hover:text-white">
             ← Atrás
@@ -200,7 +195,6 @@
         </button>
     </div>
 
-    <!-- Catálogo -->
     <section id="view-catalog" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 py-6">
         <div class="bg-surface border border-border rounded-sm p-4 sm:p-6 space-y-5">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-4">
@@ -237,7 +231,6 @@
         </div>
     </section>
 
-    <!-- Top -->
     <section id="view-top" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 py-6">
         <div class="bg-surface border border-border rounded-sm p-4 sm:p-6 space-y-5">
             <div class="flex items-center justify-between gap-4 border-b border-border pb-4">
@@ -253,7 +246,6 @@
         </div>
     </section>
 
-    <!-- Comunidad -->
     <section id="view-community" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 py-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             <div class="lg:col-span-8 bg-surface border border-border rounded-sm p-4 sm:p-6 space-y-5">
@@ -286,7 +278,6 @@
         </div>
     </section>
 
-    <!-- Peticiones -->
     <section id="view-requests" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 py-6">
         <div class="bg-surface border border-border rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div class="lg:col-span-5 p-6 bg-bg border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between gap-6">
@@ -336,7 +327,6 @@
         </div>
     </section>
 
-    <!-- Recargas -->
     <section id="view-support" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 py-6">
         <div class="bg-surface border border-border rounded-sm p-6 space-y-5">
             <div class="space-y-1 border-b border-border pb-4">
@@ -358,7 +348,6 @@
         </div>
     </section>
 
-    <!-- Ventana Subir aporte -->
     <section id="community-studio-view" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 py-6">
         <div class="bg-surface border border-border rounded-sm overflow-hidden">
             <div class="px-5 py-4 border-b border-border flex items-center justify-between gap-4 bg-bg">
@@ -413,7 +402,6 @@
         </div>
     </footer>
 
-    <!-- Modal ficha del juego -->
     <div id="game-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-surface border border-border rounded-sm w-full max-w-2xl max-h-[92vh] overflow-y-auto">
             <div class="sticky top-0 bg-surface border-b border-border px-4 sm:px-5 py-3 flex items-center justify-between gap-3 z-10">
@@ -452,7 +440,6 @@
                     </div>
                 </div>
 
-                <!-- Capturas de pantalla -->
                 <div id="modal-screenshots-section" class="hidden space-y-2.5">
                     <div class="flex items-center justify-between">
                         <h4 class="text-sm font-bold text-white">Capturas de pantalla</h4>
@@ -461,19 +448,16 @@
                     <div id="modal-screenshots-grid" class="grid grid-cols-2 gap-2.5"></div>
                 </div>
 
-                <!-- Requisitos -->
                 <div id="modal-reqs-section" class="bg-bg border border-border rounded-sm p-3.5 space-y-2">
                     <h4 class="text-xs mono-data uppercase tracking-wider text-textMuted">Requisitos del sistema</h4>
                     <div id="modal-game-reqs" class="text-xs sm:text-sm text-textMain space-y-1"></div>
                 </div>
 
-                <!-- Guía de instalación -->
                 <div id="modal-guide-section" class="hidden bg-bg border border-border rounded-sm p-3.5 space-y-1.5">
                     <h4 class="text-xs mono-data uppercase tracking-wider text-textMuted">Instrucciones de instalación</h4>
                     <p id="modal-game-guide" class="text-xs sm:text-sm text-textMuted whitespace-pre-line"></p>
                 </div>
 
-                <!-- Nota privada admin -->
                 <div id="modal-note-wrapper" class="hidden p-4 bg-bg border border-border rounded-sm space-y-2">
                     <p id="modal-game-note" class="text-sm text-textMain whitespace-pre-line"></p>
                     <div id="admin-inline-note-box" class="hidden pt-2 border-t border-border space-y-2">
@@ -482,7 +466,6 @@
                     </div>
                 </div>
 
-                <!-- Comentarios -->
                 <div class="border-t border-border pt-4 space-y-3">
                     <div class="flex items-center justify-between">
                         <h4 class="text-sm font-bold text-white">Comentarios</h4>
@@ -501,7 +484,6 @@
         </div>
     </div>
 
-    <!-- Visor de galería de capturas -->
     <div id="gallery-modal" class="fixed inset-0 z-[70] hidden bg-black/95 flex flex-col items-center justify-center p-4">
         <div class="w-full max-w-4xl flex items-center justify-between text-xs mono-data text-textMuted mb-3">
             <span id="gallery-counter">1 / 1</span>
@@ -514,7 +496,6 @@
         </div>
     </div>
 
-    <!-- Modal Cuenta / Panel Admin -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-surface border border-border rounded-sm w-full max-w-4xl max-h-[92vh] overflow-y-auto">
             <div class="sticky top-0 bg-surface border-b border-border px-5 py-3.5 flex items-center justify-between gap-4 z-10">
@@ -523,7 +504,7 @@
                         src="https://github.com/zamx0bit-rgb/game-world/blob/main/b0057013-704d-4664-82da-13b1db701b17.jpg?raw=true"
                         alt="Logo"
                         class="w-6 h-6 rounded-sm object-cover border border-border"
-                        onerror="this.style.display='none'"
+                        onerror="this.classList.add('hidden')"
                     >
                     <h3 id="auth-modal-title" class="text-base font-bold text-white">Inicio de sesión</h3>
                 </div>
@@ -723,8 +704,19 @@
             return '#';
         }
 
-        function renderCoverFallback(label = 'GAME WORLD') {
-            return `<div class="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-surface text-textMuted gap-1"><span class="mono-data text-[10px] uppercase tracking-wider text-crimson">GAME WORLD</span><span class="mono-data text-[11px] line-clamp-2">${escapeHtml(label)}</span></div>`;
+        function renderCoverMedia(url, alt, label, imgClass = 'w-full h-full object-cover') {
+            const safeUrl = sanitizeUrl(url);
+            const fallback = `
+                <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center bg-surface text-textMuted gap-1">
+                    <span class="mono-data text-[10px] uppercase tracking-wider text-crimson">GAME WORLD</span>
+                    <span class="mono-data text-[11px] line-clamp-2">${escapeHtml(label)}</span>
+                </div>
+            `;
+            if (safeUrl === '#') return fallback;
+            return `
+                ${fallback}
+                <img src="${escapeHtml(safeUrl)}" alt="${escapeHtml(alt)}" class="relative z-10 ${imgClass}" loading="lazy" onerror="this.classList.add('hidden')">
+            `;
         }
 
         function formatRequirementsHtml(reqs = '') {
@@ -910,16 +902,12 @@
             }
 
             grid.innerHTML = list.map(game => {
-                const safeCover = sanitizeUrl(game.cover);
-                const hasCover = safeCover !== '#';
                 const badgeText = game.badge || game.size || '';
                 const fallbackLabel = game.category || game.title || 'GAME WORLD';
                 return `
                     <button data-open-game="${escapeHtml(game.id)}" data-source="games" type="button" class="group relative aspect-[3/4] bg-surface border border-border rounded-sm overflow-hidden text-left card-tile">
-                        ${hasCover
-                            ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback(fallbackLabel))}">`
-                            : renderCoverFallback(fallbackLabel)}
-                        <div class="tile-scrim absolute inset-0 flex flex-col justify-between p-2">
+                        ${renderCoverMedia(game.cover, game.title || '', fallbackLabel)}
+                        <div class="tile-scrim absolute inset-0 z-20 flex flex-col justify-between p-2">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="px-1.5 py-0.5 text-[10px] mono-data font-semibold bg-crimson text-white rounded-sm">${escapeHtml(game.category || '')}</span>
                                 ${badgeText ? `<span class="px-1.5 py-0.5 text-[10px] mono-data bg-black/80 border border-white/15 text-white rounded-sm truncate max-w-[80px]">${escapeHtml(badgeText)}</span>` : ''}
@@ -948,16 +936,12 @@
             }
 
             grid.innerHTML = topGames.map(game => {
-                const safeCover = sanitizeUrl(game.cover);
-                const hasCover = safeCover !== '#';
                 const badgeText = game.badge || game.genre || game.size || '';
                 const fallbackLabel = game.category || game.title || 'GAME WORLD';
                 return `
                     <button data-open-game="${escapeHtml(game.id)}" data-source="games" type="button" class="group relative aspect-[3/4] bg-bg border border-border rounded-sm overflow-hidden text-left card-tile">
-                        ${hasCover
-                            ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback(fallbackLabel))}">`
-                            : renderCoverFallback(fallbackLabel)}
-                        <div class="tile-scrim absolute inset-0 flex flex-col justify-between p-2">
+                        ${renderCoverMedia(game.cover, game.title || '', fallbackLabel)}
+                        <div class="tile-scrim absolute inset-0 z-20 flex flex-col justify-between p-2">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="px-1.5 py-0.5 text-[10px] mono-data font-semibold bg-crimson text-white rounded-sm">${escapeHtml(game.category || '')}</span>
                                 ${badgeText ? `<span class="px-1.5 py-0.5 text-[10px] mono-data bg-black/80 border border-white/15 text-white rounded-sm truncate max-w-[80px]">${escapeHtml(badgeText)}</span>` : ''}
@@ -1020,17 +1004,15 @@
             }
 
             grid.innerHTML = filtered.map(game => {
-                const safeCover = sanitizeUrl(game.cover);
-                const hasCover = safeCover !== '#';
                 const badgeText = game.badge || '';
                 const downloads = Number(game.downloads || 0);
                 const fallbackLabel = game.category || game.title || 'GAME WORLD';
                 return `
                     <button data-open-game="${escapeHtml(game.id)}" data-source="games" type="button" class="group bg-bg border border-border hover:bg-surfaceHover rounded-sm overflow-hidden flex flex-col text-left card-tile">
                         <div class="relative aspect-[4/3] bg-surface flex items-center justify-center border-b border-border overflow-hidden w-full">
-                            ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback(fallbackLabel))}">` : renderCoverFallback(fallbackLabel)}
-                            <span class="absolute top-2 left-2 px-1.5 py-0.5 text-[10px] mono-data font-semibold bg-crimson text-white rounded-sm">${escapeHtml(game.category || '')}</span>
-                            ${badgeText ? `<span class="absolute top-2 right-2 px-1.5 py-0.5 text-[10px] mono-data bg-black/80 border border-white/15 text-white rounded-sm">${escapeHtml(badgeText)}</span>` : ''}
+                            ${renderCoverMedia(game.cover, game.title || '', fallbackLabel)}
+                            <span class="absolute z-20 top-2 left-2 px-1.5 py-0.5 text-[10px] mono-data font-semibold bg-crimson text-white rounded-sm">${escapeHtml(game.category || '')}</span>
+                            ${badgeText ? `<span class="absolute z-20 top-2 right-2 px-1.5 py-0.5 text-[10px] mono-data bg-black/80 border border-white/15 text-white rounded-sm">${escapeHtml(badgeText)}</span>` : ''}
                         </div>
                         <div class="p-3 flex flex-col flex-grow w-full">
                             <h3 class="font-semibold text-white text-sm mb-1.5 line-clamp-2">${escapeHtml(game.title || '')}</h3>
@@ -1053,13 +1035,11 @@
                 grid.innerHTML = `<div class="col-span-full py-10 text-center text-sm text-textMuted border border-dashed border-border rounded-sm">Aún no hay aportes aprobados.</div>`;
             } else {
                 grid.innerHTML = approved.map(item => {
-                    const safeCover = sanitizeUrl(item.cover);
-                    const hasCover = safeCover !== '#';
                     const fallbackLabel = item.category || item.title || 'APORTE';
                     return `
                         <button data-open-game="${escapeHtml(item.id)}" data-source="community" type="button" class="bg-bg border border-border hover:bg-surfaceHover rounded-sm overflow-hidden flex flex-col text-left card-tile">
-                            <div class="h-32 bg-surface border-b border-border overflow-hidden flex items-center justify-center w-full">
-                                ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback(fallbackLabel))}">` : renderCoverFallback(fallbackLabel)}
+                            <div class="relative h-32 bg-surface border-b border-border overflow-hidden flex items-center justify-center w-full">
+                                ${renderCoverMedia(item.cover, item.title || '', fallbackLabel)}
                             </div>
                             <div class="p-3.5 flex flex-col flex-grow gap-1.5 w-full">
                                 <div class="flex items-center justify-between text-[11px] mono-data">
@@ -1242,11 +1222,8 @@
             document.getElementById('modal-game-download').href = sanitizeUrl(game.link);
 
             const coverBox = document.getElementById('modal-game-cover-container');
-            const safeCover = sanitizeUrl(game.cover);
             const fallbackLabel = game.category || game.title || 'GAME WORLD';
-            coverBox.innerHTML = safeCover !== '#'
-                ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback(fallbackLabel))}">`
-                : renderCoverFallback(fallbackLabel);
+            coverBox.innerHTML = renderCoverMedia(game.cover, game.title || '', fallbackLabel);
 
             const rawShots = Array.isArray(game.screenshots) ? game.screenshots : [];
             activeScreenshots = rawShots.map(u => sanitizeUrl(u)).filter(u => u !== '#').slice(0, 4);
@@ -1255,8 +1232,8 @@
             if (activeScreenshots.length) {
                 shotsSec.classList.remove('hidden');
                 shotsGrid.innerHTML = activeScreenshots.map((src, i) => `
-                    <button data-shot-idx="${i}" type="button" class="aspect-video bg-bg border border-border rounded-sm overflow-hidden hover:border-crimson">
-                        <img src="${escapeHtml(src)}" alt="Captura ${i + 1}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback('CAPTURA ' + (i + 1)))}">
+                    <button data-shot-idx="${i}" type="button" class="relative aspect-video bg-bg border border-border rounded-sm overflow-hidden hover:border-crimson">
+                        ${renderCoverMedia(src, `Captura ${i + 1}`, `CAPTURA ${i + 1}`)}
                     </button>
                 `).join('');
                 shotsGrid.querySelectorAll('[data-shot-idx]').forEach(btn => {
@@ -1424,13 +1401,11 @@
 
             list.innerHTML = allSubmissions.map(s => {
                 const isApproved = s.status === 'approved';
-                const safeCover = sanitizeUrl(s.cover);
-                const hasCover = safeCover !== '#';
                 return `
                     <div class="bg-bg border border-border rounded-sm p-3.5 flex flex-wrap items-start justify-between gap-3">
                         <div class="flex items-start gap-3 min-w-0">
-                            <div class="w-16 h-12 bg-surface border border-border rounded-sm overflow-hidden shrink-0 flex items-center justify-center">
-                                ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(s.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback('IMG'))}">` : renderCoverFallback('IMG')}
+                            <div class="relative w-16 h-12 bg-surface border border-border rounded-sm overflow-hidden shrink-0 flex items-center justify-center">
+                                ${renderCoverMedia(s.cover, s.title || '', 'IMG')}
                             </div>
                             <div class="space-y-1 min-w-0">
                                 <div class="text-sm font-semibold text-white flex items-center gap-2 flex-wrap">
