@@ -1423,6 +1423,7 @@
 
             const worksVotes = readJson(WORKS_KEY, {});
             document.getElementById('modal-works-count').textContent = String(Number(worksVotes[id] || 0));
+updateWorksButtonState();
 
             const authorName = currentUser?.displayName || currentUser?.email?.split('@')[0] || '';
             document.getElementById('comment-author-hint').textContent = currentUser ? `Comentando como ${authorName}` : 'Inicia sesión para comentar';
