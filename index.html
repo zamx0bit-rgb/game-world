@@ -154,7 +154,6 @@
         </div>
     </header>
 
-    <!-- Barra limpia de secciones (reemplaza ← Atrás / Siguiente →) -->
     <div id="section-tabs" class="hidden border-b border-border bg-[#141414]">
         <div class="max-w-6xl mx-auto px-4 flex items-center gap-1 overflow-x-auto no-scrollbar text-xs font-semibold">
             <button data-view="home" type="button" class="sec-tab py-2.5 px-3 border-b-2 border-transparent text-textMuted hover:text-white shrink-0">Inicio</button>
@@ -167,7 +166,6 @@
         </div>
     </div>
 
-    <!-- HOME -->
     <main id="view-home" class="flex-grow view-fade">
         <section class="hero-banner-bg border-b border-border">
             <div class="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-4">
@@ -223,7 +221,6 @@
         </section>
     </main>
 
-    <!-- Catálogo -->
     <section id="view-catalog" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 py-6 view-fade">
         <div class="bg-surface border border-border rounded-sm p-4 sm:p-6 space-y-5">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-4">
@@ -279,7 +276,6 @@
         </div>
     </section>
 
-    <!-- Top -->
     <section id="view-top" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 py-6 view-fade">
         <div class="bg-surface border border-border rounded-sm p-4 sm:p-6 space-y-5">
             <div class="flex items-center justify-between gap-4 border-b border-border pb-4">
@@ -295,7 +291,6 @@
         </div>
     </section>
 
-    <!-- Guardados -->
     <section id="view-saved" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 py-6 view-fade">
         <div class="bg-surface border border-border rounded-sm p-4 sm:p-6 space-y-5">
             <div class="flex items-center justify-between gap-4 border-b border-border pb-4">
@@ -311,7 +306,6 @@
         </div>
     </section>
 
-    <!-- Comunidad -->
     <section id="view-community" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 py-6 view-fade">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             <div class="lg:col-span-8 bg-surface border border-border rounded-sm p-4 sm:p-6 space-y-5">
@@ -344,7 +338,6 @@
         </div>
     </section>
 
-    <!-- Peticiones -->
     <section id="view-requests" class="hidden flex-grow max-w-5xl w-full mx-auto px-4 py-6 view-fade">
         <div class="bg-surface border border-border rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div class="lg:col-span-5 p-6 bg-bg border-b lg:border-b-0 lg:border-r border-border flex flex-col justify-between gap-6">
@@ -394,7 +387,6 @@
         </div>
     </section>
 
-    <!-- Recargas -->
     <section id="view-support" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 py-6 view-fade">
         <div class="bg-surface border border-border rounded-sm p-6 space-y-5">
             <div class="space-y-1 border-b border-border pb-4">
@@ -416,7 +408,6 @@
         </div>
     </section>
 
-    <!-- Ventana Subir aporte -->
     <section id="community-studio-view" class="hidden flex-grow max-w-4xl w-full mx-auto px-4 py-6 view-fade">
         <div class="bg-surface border border-border rounded-sm overflow-hidden">
             <div class="px-5 py-4 border-b border-border flex items-center justify-between gap-4 bg-bg">
@@ -472,7 +463,6 @@
         </div>
     </footer>
 
-    <!-- Barra inferior móvil -->
     <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0d0d0d] border-t border-border grid grid-cols-4 text-[10px] mono-data text-textMuted">
         <button data-view="home" type="button" class="py-2.5 flex flex-col items-center hover:text-white">Inicio</button>
         <button data-view="catalog" type="button" class="py-2.5 flex flex-col items-center hover:text-white">Catálogo</button>
@@ -480,12 +470,10 @@
         <button id="btn-bottom-auth" type="button" class="py-2.5 flex flex-col items-center hover:text-white">Cuenta</button>
     </div>
 
-    <!-- Botón subir arriba -->
     <button id="btn-scroll-top" type="button" class="hidden fixed bottom-20 md:bottom-6 left-5 z-40 px-3 py-2 bg-surface hover:bg-surfaceHover border border-border rounded-sm text-xs mono-data text-white shadow-lg">
         ↑ Arriba
     </button>
 
-    <!-- Modal ficha del juego -->
     <div id="game-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-surface border border-border rounded-sm w-full max-w-2xl max-h-[92vh] overflow-y-auto">
             <div class="sticky top-0 bg-surface border-b border-border px-4 sm:px-5 py-3 flex items-center justify-between gap-3 z-10">
@@ -525,8 +513,6 @@
                         </div>
 
                         <div id="modal-mirrors-box" class="hidden flex flex-wrap gap-2 pt-1"></div>
-
-                        <div id="modal-extra-meta" class="hidden flex flex-wrap gap-2 text-[11px] mono-data text-textMuted bg-surface/60 border border-border rounded-sm px-3 py-2"></div>
 
                         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono-data text-textMuted pt-1">
                             <div class="flex flex-wrap items-center gap-2">
@@ -591,7 +577,6 @@
         </div>
     </div>
 
-    <!-- Visor de galería -->
     <div id="gallery-modal" class="fixed inset-0 z-[70] hidden bg-black/95 flex flex-col items-center justify-center p-4">
         <div class="w-full max-w-4xl flex items-center justify-between text-xs mono-data text-textMuted mb-3">
             <span id="gallery-counter">1 / 1</span>
@@ -604,7 +589,6 @@
         </div>
     </div>
 
-    <!-- Modal Cuenta / Panel Admin -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-surface border border-border rounded-sm w-full max-w-5xl max-h-[92vh] overflow-y-auto">
             <div class="sticky top-0 bg-surface border-b border-border px-5 py-3.5 flex items-center justify-between gap-4 z-10">
@@ -670,7 +654,6 @@
             </div>
 
             <div id="admin-dashboard-view" class="hidden p-5 space-y-5">
-                <!-- Estadísticas rápidas -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs mono-data">
                     <div class="bg-bg border border-border rounded-sm p-3">
                         <div class="text-textMuted">Juegos</div>
@@ -681,8 +664,8 @@
                         <div id="stat-downloads" class="text-lg font-bold text-white mt-0.5">0</div>
                     </div>
                     <div class="bg-bg border border-border rounded-sm p-3">
-                        <div class="text-textMuted">Aportes pend.</div>
-                        <div id="stat-subs" class="text-lg font-bold text-white mt-0.5">0</div>
+                        <div class="text-textMuted">Votos Funciona</div>
+                        <div id="stat-works" class="text-lg font-bold text-emerald mt-0.5">0</div>
                     </div>
                     <div class="bg-bg border border-border rounded-sm p-3">
                         <div class="text-textMuted">Reportes</div>
@@ -705,6 +688,10 @@
                             <span>Reportes</span>
                             <span id="reports-count-badge" class="px-1.5 py-0.5 text-[10px] mono-data bg-bg border border-border text-red-400 rounded-sm">0</span>
                         </button>
+                        <button id="tab-activity" type="button" class="pb-1.5 text-sm font-medium border-b-2 border-transparent text-textMuted flex items-center gap-2">
+                            <span>Actividad</span>
+                            <span id="activity-count-badge" class="px-1.5 py-0.5 text-[10px] mono-data bg-bg border border-border text-emerald rounded-sm">0</span>
+                        </button>
                     </div>
                     <div class="flex items-center gap-2">
                         <button id="btn-export-json" type="button" class="px-2.5 py-1 bg-bg hover:bg-surfaceHover border border-border rounded-sm text-[11px] mono-data text-white">Exportar JSON</button>
@@ -725,7 +712,6 @@
                             </div>
                         </div>
 
-                        <!-- Pegar línea rápida -->
                         <div class="flex flex-col sm:flex-row gap-2">
                             <input id="quick-paste-input" type="text" placeholder="Pegar rápido: Título | Android | 850 MB | https://link | https://portada" class="flex-1 bg-surface border border-border rounded-sm px-3 py-1.5 text-xs mono-data text-textMain">
                             <button id="btn-apply-quick-paste" type="button" class="px-3 py-1.5 bg-surface hover:bg-surfaceHover border border-border rounded-sm text-xs font-medium text-white shrink-0">Rellenar</button>
@@ -747,7 +733,6 @@
                             <input id="g-cover" type="url" placeholder="URL de portada (opcional)" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-sm text-textMain">
                         </div>
 
-                        <!-- Campos opcionales plegables -->
                         <details id="admin-extra-fields" class="border border-border rounded-sm bg-surface/50 p-3 space-y-3">
                             <summary class="text-xs mono-data text-textMuted cursor-pointer select-none">Campos opcionales (género, idioma, mirrors, capturas, guía, nota)</summary>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -761,7 +746,7 @@
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <input id="g-mirrors" type="text" placeholder="Mirrors (separados por coma)" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-xs text-textMain">
-                                <input id="g-password" type="text" placeholder="Contraseña ZIP/RAR (opcional)" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-xs text-textMain">
+                                <input id="g-password" type="text" placeholder="Contraseña ZIP/RAR (privada, no pública)" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-xs text-textMain">
                             </div>
                             <input id="g-reqs" type="text" placeholder="Requisitos (opcional)" class="w-full bg-surface border border-border rounded-sm px-3 py-1.5 text-sm text-textMain">
                             <textarea id="g-screenshots" rows="2" placeholder="Capturas (1 URL por línea, hasta 4)" class="w-full bg-surface border border-border rounded-sm px-3 py-1.5 text-xs text-textMain"></textarea>
@@ -803,6 +788,13 @@
                 <div id="panel-reports" class="hidden space-y-3">
                     <div id="admin-reports-list" class="space-y-3"></div>
                 </div>
+                <div id="panel-activity" class="hidden space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-bg border border-border rounded-sm p-3 text-xs mono-data">
+                        <span class="text-textMuted">Horas de apertura de link, descargas y votos Funciona (solo visible para ti)</span>
+                        <button id="btn-clear-activity" type="button" class="px-2.5 py-1 bg-surface hover:bg-surfaceHover border border-border rounded-sm text-red-400">Limpiar bitácora</button>
+                    </div>
+                    <div id="admin-activity-list" class="space-y-2"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -810,7 +802,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, increment, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, increment, query, where, limit } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAtg-mMdsPJRfrSO4P2U4liLerIrRiYn60",
@@ -831,10 +823,10 @@
         const requestsCol = collection(db, 'requests');
         const commentsCol = collection(db, 'comments');
         const submissionsCol = collection(db, 'community_submissions');
+        const activityCol = collection(db, 'activity_logs');
 
         const OWNER_EMAIL = 'zamx0.bit@gmail.com';
         const SAVED_KEY = 'gw_saved_games_v1';
-        const WORKS_KEY = 'gw_works_votes_v1';
         const REPORTS_KEY = 'gw_broken_reports_v1';
         const DRAFT_KEY = 'gw_admin_draft_v1';
 
@@ -859,6 +851,8 @@
         let allGames = [];
         let allRequests = [];
         let allSubmissions = [];
+        let allActivity = [];
+        let unsubscribeActivity = null;
         let currentComments = [];
         let unsubscribeComments = null;
         let subscribedGameId = null;
@@ -905,6 +899,13 @@
 
         function normalizeSize(size = '') {
             return String(size || '').trim().replace(/\b(mb|gb|kb)\b/i, m => m.toUpperCase());
+        }
+
+        function formatTime(ts) {
+            if (!ts) return '';
+            try {
+                return new Date(ts).toLocaleString('es', { dateStyle: 'short', timeStyle: 'short' });
+            } catch { return ''; }
         }
 
         function renderCoverMedia(url, alt, label, imgClass = 'w-full h-full object-cover') {
@@ -970,19 +971,44 @@
             return 'Todos';
         }
 
-        function getDownloadKey(source, gameId) {
+        function getActionKey(prefix, source, gameId) {
             const actor = currentUser ? `uid_${currentUser.uid}` : 'anon';
-            return `gw_dl_${source}_${gameId}_${actor}`;
+            return `gw_${prefix}_${source}_${gameId}_${actor}`;
         }
 
-        function hasAlreadyDownloaded(source, gameId) {
-            if (localStorage.getItem(getDownloadKey(source, gameId)) === '1') return true;
-            if (currentUser && localStorage.getItem(`gw_dl_${source}_${gameId}_uid_${currentUser.uid}`) === '1') return true;
+        function hasDoneAction(prefix, source, gameId) {
+            if (localStorage.getItem(getActionKey(prefix, source, gameId)) === '1') return true;
+            if (currentUser && localStorage.getItem(`gw_${prefix}_${source}_${gameId}_uid_${currentUser.uid}`) === '1') return true;
             return false;
         }
 
-        function markAsDownloaded(source, gameId) {
-            localStorage.setItem(getDownloadKey(source, gameId), '1');
+        function markDoneAction(prefix, source, gameId) {
+            localStorage.setItem(getActionKey(prefix, source, gameId), '1');
+        }
+
+        async function logActivity(type, source, gameId, title) {
+            try {
+                const actorLabel = currentUser
+                    ? (isOwner ? 'Admin' : (currentUser.displayName || currentUser.email?.split('@')[0] || 'Usuario'))
+                    : 'Invitado';
+                await addDoc(activityCol, {
+                    type,
+                    source,
+                    gameId,
+                    title: title || '',
+                    actor: actorLabel,
+                    uid: currentUser?.uid || null,
+                    createdAt: Date.now()
+                });
+            } catch {}
+        }
+
+        function updateWorksButtonState() {
+            const btn = document.getElementById('btn-vote-works');
+            if (!btn || !activeGameId) return;
+            const voted = hasDoneAction('works', activeSource, activeGameId);
+            btn.classList.toggle('opacity-70', voted);
+            btn.title = voted ? 'Ya marcaste que funciona en este juego' : 'Confirmar que funciona';
         }
 
         function updateNavActive() {
@@ -1346,7 +1372,7 @@
             list.innerHTML = currentComments.map(c => {
                 const canDelete = currentUser && (currentUser.uid === c.uid || isOwner);
                 const dateStr = c.createdAt ? new Date(c.createdAt).toLocaleDateString('es') : '';
-                const isAdminComment = c.author === 'Admin' || c.uid === currentUser?.uid && isOwner;
+                const isAdminComment = c.author === 'Admin' || (currentUser?.uid === c.uid && isOwner);
                 return `
                     <div class="bg-bg border border-border rounded-sm p-3 space-y-1">
                         <div class="flex items-center justify-between gap-2 text-[11px] mono-data">
@@ -1378,6 +1404,20 @@
                 currentComments = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                 renderComments();
             }, () => { currentComments = []; renderComments(); });
+        }
+
+        function subscribeActivityIfOwner() {
+            if (unsubscribeActivity) { unsubscribeActivity(); unsubscribeActivity = null; }
+            if (!isOwner) {
+                allActivity = [];
+                renderAdminActivity();
+                return;
+            }
+            const q = query(activityCol, limit(120));
+            unsubscribeActivity = onSnapshot(q, snap => {
+                allActivity = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAdminActivity();
+            }, () => { allActivity = []; renderAdminActivity(); });
         }
 
         function openGallery(idx = 0) {
@@ -1420,10 +1460,8 @@
             document.getElementById('modal-game-size').textContent = normalizeSize(game.size || '');
             document.getElementById('modal-game-date').textContent = game.date || '';
             document.getElementById('modal-game-downloads').textContent = `${Number(game.downloads || 0)} descargas`;
-
-            const worksVotes = readJson(WORKS_KEY, {});
-            document.getElementById('modal-works-count').textContent = String(Number(worksVotes[id] || 0));
-updateWorksButtonState();
+            document.getElementById('modal-works-count').textContent = String(Number(game.worksCount || 0));
+            updateWorksButtonState();
 
             const authorName = currentUser?.displayName || currentUser?.email?.split('@')[0] || '';
             document.getElementById('comment-author-hint').textContent = currentUser ? `Comentando como ${authorName}` : 'Inicia sesión para comentar';
@@ -1441,17 +1479,6 @@ updateWorksButtonState();
             } else {
                 mirrorsBox.classList.add('hidden');
                 mirrorsBox.innerHTML = '';
-            }
-
-            const metaBox = document.getElementById('modal-extra-meta');
-            const metaParts = [];
-            if (game.password) metaParts.push(`Clave ZIP: ${game.password}`);
-            if (metaParts.length) {
-                metaBox.classList.remove('hidden');
-                metaBox.innerHTML = metaParts.map(p => `<span>${escapeHtml(p)}</span>`).join('');
-            } else {
-                metaBox.classList.add('hidden');
-                metaBox.innerHTML = '';
             }
 
             document.getElementById('modal-game-server').textContent = detectServer(game.link);
@@ -1477,7 +1504,6 @@ updateWorksButtonState();
                 shotsGrid.innerHTML = '';
             }
 
-            // Relacionados
             const related = allGames.filter(g => g.id !== game.id && g.category === game.category).slice(0, 4);
             const relSec = document.getElementById('modal-related-section');
             const relGrid = document.getElementById('modal-related-grid');
@@ -1504,6 +1530,7 @@ updateWorksButtonState();
                 noteWrapper.classList.add('hidden'); inlineBox.classList.add('hidden');
             }
             document.getElementById('game-modal').classList.remove('hidden');
+            logActivity('open_link', source, id, game.title || '');
         }
 
         document.getElementById('btn-toggle-save').addEventListener('click', () => {
@@ -1531,44 +1558,53 @@ updateWorksButtonState();
             showToast('Enlace de descarga copiado.');
         });
 
-        function getWorksKey(source, gameId) {
-    const actor = currentUser ? `uid_${currentUser.uid}` : 'anon';
-    return `gw_works_${source}_${gameId}_${actor}`;
-}
+        document.getElementById('btn-vote-works').addEventListener('click', async () => {
+            if (!activeGameId) return;
+            const source = activeSource;
+            const gameId = activeGameId;
+            const title = document.getElementById('modal-game-title').textContent || '';
 
-function hasAlreadyVotedWorks(source, gameId) {
-    if (localStorage.getItem(getWorksKey(source, gameId)) === '1') return true;
-    if (currentUser && localStorage.getItem(`gw_works_${source}_${gameId}_uid_${currentUser.uid}`) === '1') return true;
-    return false;
-}
+            if (hasDoneAction('works', source, gameId)) {
+                showToast('Ya se contó tu voto de Funciona en este juego.');
+                updateWorksButtonState();
+                return;
+            }
 
-function markAsVotedWorks(source, gameId) {
-    localStorage.setItem(getWorksKey(source, gameId), '1');
-}
+            markDoneAction('works', source, gameId);
+            updateWorksButtonState();
 
-function updateWorksButtonState() {
-    const btn = document.getElementById('btn-vote-works');
-    if (!btn || !activeGameId) return;
-    const voted = hasAlreadyVotedWorks(activeSource, activeGameId);
-    btn.classList.toggle('opacity-70', voted);
-    btn.title = voted ? 'Ya marcaste que funciona en este juego' : 'Confirmar que funciona';
-}
+            const countEl = document.getElementById('modal-works-count');
+            const prevCount = Number(countEl.textContent || 0);
+            countEl.textContent = String(prevCount + 1);
 
-document.getElementById('btn-vote-works').addEventListener('click', () => {
-    if (!activeGameId) return;
-    if (hasAlreadyVotedWorks(activeSource, activeGameId)) {
-        showToast('Ya se contó tu voto de Funciona en este juego.');
-        return;
-    }
-    const votes = readJson(WORKS_KEY, {});
-    votes[activeGameId] = Number(votes[activeGameId] || 0) + 1;
-    writeJson(WORKS_KEY, votes);
-    markAsVotedWorks(activeSource, activeGameId);
-    document.getElementById('modal-works-count').textContent = String(votes[activeGameId]);
-    updateWorksButtonState();
-    showToast('Gracias por confirmar que funciona.');
-});
+            await logActivity('works_vote', source, gameId, title);
 
+            if (!currentUser) {
+                showToast('Voto registrado en este dispositivo (inicia sesión para guardarlo global).');
+                return;
+            }
+
+            try {
+                const targetCol = source === 'community' ? submissionsCol : gamesCol;
+                await setDoc(doc(db, 'works_receipts', `${source}_${gameId}_${currentUser.uid}`), {
+                    source,
+                    gameId,
+                    uid: currentUser.uid,
+                    createdAt: Date.now()
+                });
+                await updateDoc(doc(targetCol, gameId), { worksCount: increment(1) });
+                showToast('Gracias por confirmar que funciona.');
+            } catch (err) {
+                if (err?.code !== 'permission-denied') {
+                    countEl.textContent = String(prevCount);
+                    localStorage.removeItem(getActionKey('works', source, gameId));
+                    updateWorksButtonState();
+                    showToast('No se pudo guardar el voto: ' + err.message, 'error');
+                } else {
+                    showToast('Ya habías votado este juego con tu cuenta.');
+                }
+            }
+        });
 
         document.getElementById('btn-report-broken').addEventListener('click', () => {
             if (!activeGameId) return;
@@ -1606,17 +1642,25 @@ document.getElementById('btn-vote-works').addEventListener('click', () => {
 
         document.getElementById('modal-game-download').addEventListener('click', async () => {
             if (!activeGameId) return;
-            const source = activeSource; const gameId = activeGameId;
-            if (hasAlreadyDownloaded(source, gameId)) { showToast('Ya se contó tu descarga en este juego.'); return; }
-            markAsDownloaded(source, gameId);
+            const source = activeSource;
+            const gameId = activeGameId;
+            const title = document.getElementById('modal-game-title').textContent || '';
+
+            await logActivity('download_click', source, gameId, title);
+
+            if (hasDoneAction('dl', source, gameId)) {
+                showToast('Descarga abierta (ya contabilizada en tu cuenta/dispositivo).');
+                return;
+            }
+            markDoneAction('dl', source, gameId);
+
+            if (!currentUser) return;
             try {
                 const targetCol = source === 'community' ? submissionsCol : gamesCol;
-                if (currentUser) {
-                    await setDoc(doc(db, 'download_receipts', `${source}_${gameId}_${currentUser.uid}`), { source, gameId, uid: currentUser.uid, createdAt: Date.now() });
-                }
+                await setDoc(doc(db, 'download_receipts', `${source}_${gameId}_${currentUser.uid}`), { source, gameId, uid: currentUser.uid, createdAt: Date.now() });
                 await updateDoc(doc(targetCol, gameId), { downloads: increment(1) });
             } catch (err) {
-                if (err?.code !== 'permission-denied') localStorage.removeItem(getDownloadKey(source, gameId));
+                if (err?.code !== 'permission-denied') localStorage.removeItem(getActionKey('dl', source, gameId));
             }
         });
 
@@ -1681,8 +1725,8 @@ document.getElementById('btn-vote-works').addEventListener('click', () => {
             document.getElementById('stat-games').textContent = String(allGames.length);
             const totalDl = allGames.reduce((acc, g) => acc + Number(g.downloads || 0), 0);
             document.getElementById('stat-downloads').textContent = String(totalDl);
-            const pendingSubs = allSubmissions.filter(s => s.status !== 'approved').length;
-            document.getElementById('stat-subs').textContent = String(pendingSubs);
+            const totalWorks = allGames.reduce((acc, g) => acc + Number(g.worksCount || 0), 0);
+            document.getElementById('stat-works').textContent = String(totalWorks);
             const openReports = readJson(REPORTS_KEY, []).filter(r => !r.resolved).length;
             document.getElementById('stat-reports').textContent = String(openReports);
             document.getElementById('reports-count-badge').textContent = String(openReports);
@@ -1707,7 +1751,7 @@ document.getElementById('btn-vote-works').addEventListener('click', () => {
                             <span>${escapeHtml(g.title || '')}</span>
                             ${g.isTop ? `<span class="px-1.5 py-0.5 text-[10px] mono-data bg-crimson text-white rounded-sm">TOP</span>` : ''}
                         </div>
-                        <div class="text-xs mono-data text-textMuted">${escapeHtml(g.category || '')}${g.genre ? ` · ${escapeHtml(g.genre)}` : ''} · ${escapeHtml(normalizeSize(g.size || ''))} · ${Number(g.downloads || 0)} desc.</div>
+                        <div class="text-xs mono-data text-textMuted">${escapeHtml(g.category || '')}${g.genre ? ` · ${escapeHtml(g.genre)}` : ''} · ${escapeHtml(normalizeSize(g.size || ''))} · ${Number(g.downloads || 0)} desc. · ✓ ${Number(g.worksCount || 0)}</div>
                     </div>
                     <div class="flex flex-wrap gap-1.5">
                         <button data-toggle-top="${escapeHtml(g.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded-sm text-xs text-white">${g.isTop ? 'Quitar Top' : 'Poner Top'}</button>
@@ -1849,8 +1893,51 @@ document.getElementById('btn-vote-works').addEventListener('click', () => {
             }));
         }
 
+        function renderAdminActivity() {
+            document.getElementById('activity-count-badge').textContent = String(allActivity.length);
+            const list = document.getElementById('admin-activity-list');
+            if (!isOwner) {
+                list.innerHTML = `<div class="p-6 text-center text-xs text-textMuted border border-dashed border-border rounded-sm">Solo disponible para el administrador.</div>`;
+                return;
+            }
+            if (!allActivity.length) {
+                list.innerHTML = `<div class="p-6 text-center text-xs text-textMuted border border-dashed border-border rounded-sm">Sin actividad registrada todavía.</div>`;
+                return;
+            }
+            const labels = {
+                open_link: { text: 'ENTRÓ A FICHA', cls: 'text-textMain' },
+                download_click: { text: 'TOCÓ DESCARGA', cls: 'text-emerald' },
+                works_vote: { text: 'VOTÓ FUNCIONA', cls: 'text-crimson' }
+            };
+            list.innerHTML = allActivity.map(ev => {
+                const meta = labels[ev.type] || { text: ev.type || 'EVENTO', cls: 'text-white' };
+                return `
+                    <div class="bg-bg border border-border rounded-sm px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs mono-data">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="font-semibold ${meta.cls}">${meta.text}</span>
+                            <span class="text-white truncate">${escapeHtml(ev.title || ev.gameId || '')}</span>
+                        </div>
+                        <div class="text-textMuted shrink-0">
+                            <span>${escapeHtml(ev.actor || 'Invitado')}</span>
+                            <span class="mx-1">·</span>
+                            <span>${escapeHtml(formatTime(ev.createdAt))}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('btn-clear-activity').addEventListener('click', async () => {
+            if (!isOwner || !allActivity.length) return;
+            if (!confirm('¿Borrar toda la bitácora de actividad?')) return;
+            for (const ev of allActivity) {
+                try { await deleteDoc(doc(activityCol, ev.id)); } catch {}
+            }
+            showToast('Bitácora limpiada.');
+        });
+
         function setAdminTab(activeTab) {
-            ['games', 'community', 'requests', 'reports'].forEach(t => {
+            ['games', 'community', 'requests', 'reports', 'activity'].forEach(t => {
                 document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== activeTab);
                 const btn = document.getElementById(`tab-${t}`);
                 btn.className = t === activeTab
@@ -1858,6 +1945,7 @@ document.getElementById('btn-vote-works').addEventListener('click', () => {
                     : 'pb-1.5 text-sm font-medium border-b-2 border-transparent text-textMuted flex items-center gap-2';
             });
             if (activeTab === 'reports') renderAdminReports();
+            if (activeTab === 'activity') renderAdminActivity();
         }
 
         document.getElementById('btn-export-json').addEventListener('click', () => {
@@ -1877,7 +1965,7 @@ document.getElementById('btn-vote-works').addEventListener('click', () => {
                 if (!Array.isArray(data.games)) throw new Error('Formato inválido');
                 for (const g of data.games) {
                     const { id, ...payload } = g;
-                    await addDoc(gamesCol, { ...payload, downloads: Number(payload.downloads || 0) });
+                    await addDoc(gamesCol, { ...payload, downloads: Number(payload.downloads || 0), worksCount: Number(payload.worksCount || 0) });
                 }
                 showToast(`Importados ${data.games.length} juegos.`);
             } catch (err) { showToast('Error al importar: ' + err.message, 'error'); }
@@ -1983,6 +2071,7 @@ document.getElementById('btn-vote-works').addEventListener('click', () => {
         document.getElementById('tab-community').addEventListener('click', () => setAdminTab('community'));
         document.getElementById('tab-requests').addEventListener('click', () => setAdminTab('requests'));
         document.getElementById('tab-reports').addEventListener('click', () => setAdminTab('reports'));
+        document.getElementById('tab-activity').addEventListener('click', () => setAdminTab('activity'));
 
         document.getElementById('btn-toggle-pass').addEventListener('click', () => {
             const inp = document.getElementById('auth-password');
@@ -2010,7 +2099,7 @@ document.getElementById('btn-vote-works').addEventListener('click', () => {
                     link: document.getElementById('c-link').value.trim(),
                     cover: document.getElementById('c-cover').value.trim(),
                     description: document.getElementById('c-desc').value.trim(),
-                    uid: currentUser.uid, author, status: 'pending', downloads: 0,
+                    uid: currentUser.uid, author, status: 'pending', downloads: 0, worksCount: 0,
                     date: new Date().toISOString().slice(0, 10), createdAt: Date.now()
                 });
                 e.target.reset();
@@ -2044,7 +2133,7 @@ document.getElementById('btn-vote-works').addEventListener('click', () => {
             };
             try {
                 if (editId) { await updateDoc(doc(gamesCol, editId), payload); showToast('Juego actualizado.'); }
-                else { await addDoc(gamesCol, { ...payload, downloads: 0 }); showToast('Juego publicado.'); }
+                else { await addDoc(gamesCol, { ...payload, downloads: 0, worksCount: 0 }); showToast('Juego publicado.'); }
                 resetGameForm();
             } catch (err) { showToast('Error al guardar: ' + err.message, 'error'); }
         });
@@ -2146,6 +2235,7 @@ document.getElementById('btn-vote-works').addEventListener('click', () => {
                 renderMySubmissions();
                 if (isOwner) loadDraft();
             }
+            subscribeActivityIfOwner();
             if (activeGameId && !document.getElementById('game-modal').classList.contains('hidden')) openGameModal(activeGameId, activeSource);
         });
 
@@ -2165,7 +2255,7 @@ document.getElementById('btn-vote-works').addEventListener('click', () => {
         onSnapshot(requestsCol, snap => {
             allRequests = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             renderAdminRequests();
-        });
+        }, () => {});
 
         const initialHash = location.hash.replace(/^#/, '');
         if (VIEW_ORDER.includes(initialHash)) setView(initialHash, false);
