@@ -1530,14 +1530,44 @@
             showToast('Enlace de descarga copiado.');
         });
 
-        document.getElementById('btn-vote-works').addEventListener('click', () => {
-            if (!activeGameId) return;
-            const votes = readJson(WORKS_KEY, {});
-            votes[activeGameId] = Number(votes[activeGameId] || 0) + 1;
-            writeJson(WORKS_KEY, votes);
-            document.getElementById('modal-works-count').textContent = String(votes[activeGameId]);
-            showToast('Gracias por confirmar que funciona.');
-        });
+        function getWorksKey(source, gameId) {
+    const actor = currentUser ? `uid_${currentUser.uid}` : 'anon';
+    return `gw_works_${source}_${gameId}_${actor}`;
+}
+
+function hasAlreadyVotedWorks(source, gameId) {
+    if (localStorage.getItem(getWorksKey(source, gameId)) === '1') return true;
+    if (currentUser && localStorage.getItem(`gw_works_${source}_${gameId}_uid_${currentUser.uid}`) === '1') return true;
+    return false;
+}
+
+function markAsVotedWorks(source, gameId) {
+    localStorage.setItem(getWorksKey(source, gameId), '1');
+}
+
+function updateWorksButtonState() {
+    const btn = document.getElementById('btn-vote-works');
+    if (!btn || !activeGameId) return;
+    const voted = hasAlreadyVotedWorks(activeSource, activeGameId);
+    btn.classList.toggle('opacity-70', voted);
+    btn.title = voted ? 'Ya marcaste que funciona en este juego' : 'Confirmar que funciona';
+}
+
+document.getElementById('btn-vote-works').addEventListener('click', () => {
+    if (!activeGameId) return;
+    if (hasAlreadyVotedWorks(activeSource, activeGameId)) {
+        showToast('Ya se contó tu voto de Funciona en este juego.');
+        return;
+    }
+    const votes = readJson(WORKS_KEY, {});
+    votes[activeGameId] = Number(votes[activeGameId] || 0) + 1;
+    writeJson(WORKS_KEY, votes);
+    markAsVotedWorks(activeSource, activeGameId);
+    document.getElementById('modal-works-count').textContent = String(votes[activeGameId]);
+    updateWorksButtonState();
+    showToast('Gracias por confirmar que funciona.');
+});
+
 
         document.getElementById('btn-report-broken').addEventListener('click', () => {
             if (!activeGameId) return;
