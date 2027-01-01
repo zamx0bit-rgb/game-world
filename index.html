@@ -101,7 +101,7 @@
 
             <div class="flex items-center gap-2">
                 <button id="btn-open-upload-window" type="button" class="px-3 py-1.5 text-xs font-semibold bg-surface hover:bg-surfaceHover border border-border text-white rounded-sm shrink-0">
-                    Subir
+                    Subir aporte
                 </button>
                 <button id="btn-mobile-menu" type="button" class="md:hidden p-1.5 text-white hover:bg-surfaceHover rounded-sm border border-white/15" aria-label="Abrir menú">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -111,7 +111,7 @@
             </div>
         </div>
 
-        <!-- Franja roja de navegación (como el menú rojo de la captura) -->
+        <!-- Franja roja de navegación -->
         <div class="bg-crimson border-t border-crimsonDark">
             <div class="max-w-6xl mx-auto px-4 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar text-xs font-medium text-white">
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -129,7 +129,7 @@
             </div>
         </div>
 
-        <!-- Menú desplegable móvil estilo captura -->
+        <!-- Menú desplegable móvil -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-surface px-4 py-3 flex flex-col divide-y divide-border/70 text-sm font-medium text-center">
             <button data-view="home" type="button" class="mobile-nav-link py-2.5 text-white hover:text-crimson">Inicio</button>
             <button data-view="catalog" type="button" class="mobile-nav-link py-2.5 text-white hover:text-crimson">Catálogo</button>
@@ -141,7 +141,7 @@
         </div>
     </header>
 
-    <!-- HOME: Héroe compacto + buscador + pestañas + grilla limpia -->
+    <!-- HOME -->
     <main id="view-home" class="flex-grow">
         <section class="hero-banner-bg border-b border-border">
             <div class="max-w-6xl mx-auto px-4 py-8 sm:py-10 space-y-4">
@@ -211,8 +211,13 @@
                     </div>
                     <p class="text-xs sm:text-sm text-textMuted mt-1">Filtra por plataforma o género y abre un juego.</p>
                 </div>
-                <div class="w-full md:w-72">
-                    <input id="search-input" type="text" placeholder="Buscar por nombre o género..." class="w-full bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain placeholder-textMuted focus:outline-none focus:border-crimson">
+                <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+                    <select id="catalog-sort" class="bg-bg border border-border rounded-sm px-3 py-2 text-xs mono-data text-textMain focus:outline-none focus:border-crimson">
+                        <option value="recent">Recientes</option>
+                        <option value="downloads">Más descargados</option>
+                        <option value="alpha">A–Z</option>
+                    </select>
+                    <input id="search-input" type="text" placeholder="Buscar por nombre o género..." class="w-full md:w-64 bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain placeholder-textMuted focus:outline-none focus:border-crimson">
                 </div>
             </div>
 
@@ -258,7 +263,7 @@
                         <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Aportes de usuarios</h2>
                     </div>
                     <button id="btn-section-upload" type="button" class="px-4 py-2 bg-crimson hover:bg-crimsonDark text-white font-semibold text-xs rounded-sm">
-                        Subir juego
+                        Subir aporte
                     </button>
                 </div>
                 <div id="community-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -270,7 +275,7 @@
                 <div class="flex items-center justify-between border-b border-border pb-3">
                     <div>
                         <h3 class="text-sm font-bold text-white uppercase">Ranking de aportadores</h3>
-                        <p class="text-xs text-textMuted">Según juegos aprobados</p>
+                        <p class="text-xs text-textMuted">Según aportes aprobados</p>
                     </div>
                     <span class="px-2 py-0.5 text-[10px] mono-data bg-bg border border-border text-white rounded-sm">TOP</span>
                 </div>
@@ -337,7 +342,7 @@
             <div class="space-y-1 border-b border-border pb-4">
                 <span class="text-[11px] mono-data uppercase tracking-wider text-crimson">Apoyo directo</span>
                 <h2 class="text-2xl font-bold text-white">Recargas y contacto</h2>
-                <p class="text-sm text-textMuted">Recarga directa a Cubacel para mantener el proyecto.</p>
+                <p class="text-sm text-textMuted">Recarga directa a Cubacel para mantener el hosting y los enlaces. Si apoyas, envía el comprobante por WhatsApp para confirmarlo.</p>
             </div>
             <div class="bg-bg border border-border rounded-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
@@ -358,8 +363,8 @@
         <div class="bg-surface border border-border rounded-sm overflow-hidden">
             <div class="px-5 py-4 border-b border-border flex items-center justify-between gap-4 bg-bg">
                 <div>
-                    <h2 class="text-lg font-bold text-white leading-none">Publicar juego</h2>
-                    <p class="text-xs text-textMuted mt-1">Se muestra en Comunidad tras aprobación</p>
+                    <h2 class="text-lg font-bold text-white leading-none">Subir aporte</h2>
+                    <p class="text-xs text-textMuted mt-1">Se muestra en Comunidad tras aprobación y suma al ranking.</p>
                 </div>
                 <button id="btn-back-portal" type="button" class="px-3.5 py-1.5 bg-surface hover:bg-surfaceHover border border-border rounded-sm text-xs font-medium text-white">
                     ← Inicio
@@ -382,7 +387,7 @@
                         <input id="c-cover" type="url" placeholder="URL de portada (opcional)" class="bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain focus:outline-none focus:border-crimson">
                     </div>
                     <textarea id="c-desc" rows="3" required placeholder="Notas rápidas, versión o requisitos..." class="w-full bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain resize-none focus:outline-none focus:border-crimson"></textarea>
-                    <button type="submit" class="px-5 py-2.5 bg-crimson hover:bg-crimsonDark text-white font-semibold text-sm rounded-sm">Enviar para aprobación</button>
+                    <button type="submit" class="px-5 py-2.5 bg-crimson hover:bg-crimsonDark text-white font-semibold text-sm rounded-sm">Enviar aporte</button>
                 </form>
 
                 <div class="border-t border-border pt-4 space-y-2.5">
@@ -408,7 +413,7 @@
         </div>
     </footer>
 
-    <!-- Modal ficha del juego (estilo captura: banner, descarga verde, capturas + ver galería, requisitos, guía) -->
+    <!-- Modal ficha del juego -->
     <div id="game-modal" class="fixed inset-0 z-50 hidden bg-black/85 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-surface border border-border rounded-sm w-full max-w-2xl max-h-[92vh] overflow-y-auto">
             <div class="sticky top-0 bg-surface border-b border-border px-4 sm:px-5 py-3 flex items-center justify-between gap-3 z-10">
@@ -438,13 +443,16 @@
                         </a>
 
                         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono-data text-textMuted pt-1">
-                            <span id="modal-game-server"></span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="modal-game-server"></span>
+                                <span id="modal-game-archive-hint" class="px-1.5 py-0.5 bg-surface border border-border rounded-sm text-textMain"></span>
+                            </div>
                             <span id="modal-game-date"></span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Capturas de pantalla (4 espacios) -->
+                <!-- Capturas de pantalla -->
                 <div id="modal-screenshots-section" class="hidden space-y-2.5">
                     <div class="flex items-center justify-between">
                         <h4 class="text-sm font-bold text-white">Capturas de pantalla</h4>
@@ -454,9 +462,9 @@
                 </div>
 
                 <!-- Requisitos -->
-                <div id="modal-reqs-section" class="bg-bg border border-border rounded-sm p-3.5 space-y-1.5">
+                <div id="modal-reqs-section" class="bg-bg border border-border rounded-sm p-3.5 space-y-2">
                     <h4 class="text-xs mono-data uppercase tracking-wider text-textMuted">Requisitos del sistema</h4>
-                    <p id="modal-game-reqs" class="text-xs sm:text-sm text-textMain whitespace-pre-line"></p>
+                    <div id="modal-game-reqs" class="text-xs sm:text-sm text-textMain space-y-1"></div>
                 </div>
 
                 <!-- Guía de instalación -->
@@ -559,7 +567,7 @@
                     <button type="submit" class="px-4 py-2 bg-surface hover:bg-surfaceHover border border-border rounded-sm text-xs font-medium text-white">Guardar</button>
                 </form>
                 <button id="btn-profile-upload" type="button" class="w-full py-2.5 bg-crimson hover:bg-crimsonDark text-white font-semibold text-sm rounded-sm">
-                    Ir a ventana Subir juegos
+                    Ir a Subir aporte
                 </button>
             </div>
 
@@ -600,10 +608,9 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <input id="g-cover" type="url" placeholder="URL de portada (opcional)" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-sm text-textMain">
                             <input id="g-badge" type="text" placeholder="Etiqueta (ej: v1.0.45)" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-sm mono-data text-textMain">
-                            <input id="g-reqs" type="text" required placeholder="Requisitos" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-sm text-textMain">
+                            <input id="g-reqs" type="text" required placeholder="Requisitos (ej: Android 11 / 6GB RAM / Turnip)" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-sm text-textMain">
                         </div>
 
-                        <!-- 4 espacios para capturas de pantalla -->
                         <div class="space-y-1.5 pt-1">
                             <div class="text-[11px] mono-data uppercase text-textMuted">Capturas de pantalla (hasta 4 links)</div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -689,6 +696,7 @@
         let currentCategory = 'Todos';
         let currentSubcategory = 'Todas';
         let currentSearch = '';
+        let currentSort = 'recent';
         let activeGameId = null;
         let activeSource = 'games';
         let activeScreenshots = [];
@@ -715,6 +723,20 @@
             return '#';
         }
 
+        function renderCoverFallback(label = 'GAME WORLD') {
+            return `<div class="w-full h-full flex flex-col items-center justify-center p-2 text-center bg-surface text-textMuted gap-1"><span class="mono-data text-[10px] uppercase tracking-wider text-crimson">GAME WORLD</span><span class="mono-data text-[11px] line-clamp-2">${escapeHtml(label)}</span></div>`;
+        }
+
+        function formatRequirementsHtml(reqs = '') {
+            const raw = String(reqs || '').trim();
+            if (!raw) return `<div class="text-textMuted">No especificados</div>`;
+            const parts = raw.split(/\n|\/|\|/g).map(s => s.trim()).filter(Boolean);
+            if (parts.length <= 1) {
+                return `<div class="whitespace-pre-line">${escapeHtml(raw)}</div>`;
+            }
+            return parts.map(item => `<div class="flex items-start gap-2"><span class="mono-data text-crimson">•</span><span>${escapeHtml(item)}</span></div>`).join('');
+        }
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -736,6 +758,15 @@
             if (lower.includes('mediafire')) return 'MediaFire';
             if (lower.includes('gofile')) return 'Gofile';
             if (lower.includes('mega.nz')) return 'Mega';
+            return 'Enlace directo';
+        }
+
+        function detectArchiveHint(url = '') {
+            const lower = String(url).toLowerCase();
+            if (lower.includes('.rar') || lower.includes('.zip') || lower.includes('.7z')) {
+                return 'Requiere extractor (.zip / .rar)';
+            }
+            if (lower.includes('.apk')) return 'Instalador APK';
             return 'Enlace directo';
         }
 
@@ -778,7 +809,7 @@
             if (!currentUser) {
                 pendingUploadAfterLogin = true;
                 openAuthModal('signin');
-                showToast('Inicia sesión para abrir Subir juegos.');
+                showToast('Inicia sesión para abrir Subir aporte.');
                 return;
             }
             pendingUploadAfterLogin = false;
@@ -882,11 +913,12 @@
                 const safeCover = sanitizeUrl(game.cover);
                 const hasCover = safeCover !== '#';
                 const badgeText = game.badge || game.size || '';
+                const fallbackLabel = game.category || game.title || 'GAME WORLD';
                 return `
-                    <button data-open-game="${escapeHtml(game.id)}" type="button" class="group relative aspect-[3/4] bg-surface border border-border rounded-sm overflow-hidden text-left card-tile">
+                    <button data-open-game="${escapeHtml(game.id)}" data-source="games" type="button" class="group relative aspect-[3/4] bg-surface border border-border rounded-sm overflow-hidden text-left card-tile">
                         ${hasCover
-                            ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">`
-                            : `<div class="w-full h-full flex items-center justify-center p-2 text-center mono-data text-[11px] uppercase text-textMuted">${escapeHtml(game.category || '')}</div>`}
+                            ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback(fallbackLabel))}">`
+                            : renderCoverFallback(fallbackLabel)}
                         <div class="tile-scrim absolute inset-0 flex flex-col justify-between p-2">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="px-1.5 py-0.5 text-[10px] mono-data font-semibold bg-crimson text-white rounded-sm">${escapeHtml(game.category || '')}</span>
@@ -901,7 +933,7 @@
                 `;
             }).join('');
 
-            grid.querySelectorAll('[data-open-game]').forEach(btn => btn.addEventListener('click', () => openGameModal(btn.dataset.openGame, 'games')));
+            grid.querySelectorAll('[data-open-game]').forEach(btn => btn.addEventListener('click', () => openGameModal(btn.dataset.openGame, btn.dataset.source || 'games')));
         }
 
         function renderTopGames() {
@@ -919,11 +951,12 @@
                 const safeCover = sanitizeUrl(game.cover);
                 const hasCover = safeCover !== '#';
                 const badgeText = game.badge || game.genre || game.size || '';
+                const fallbackLabel = game.category || game.title || 'GAME WORLD';
                 return `
-                    <button data-open-game="${escapeHtml(game.id)}" type="button" class="group relative aspect-[3/4] bg-bg border border-border rounded-sm overflow-hidden text-left card-tile">
+                    <button data-open-game="${escapeHtml(game.id)}" data-source="games" type="button" class="group relative aspect-[3/4] bg-bg border border-border rounded-sm overflow-hidden text-left card-tile">
                         ${hasCover
-                            ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">`
-                            : `<div class="w-full h-full flex items-center justify-center p-2 text-center mono-data text-[11px] uppercase text-textMuted">${escapeHtml(game.category || '')}</div>`}
+                            ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback(fallbackLabel))}">`
+                            : renderCoverFallback(fallbackLabel)}
                         <div class="tile-scrim absolute inset-0 flex flex-col justify-between p-2">
                             <div class="flex items-center justify-between gap-1">
                                 <span class="px-1.5 py-0.5 text-[10px] mono-data font-semibold bg-crimson text-white rounded-sm">${escapeHtml(game.category || '')}</span>
@@ -935,7 +968,7 @@
                 `;
             }).join('');
 
-            grid.querySelectorAll('[data-open-game]').forEach(btn => btn.addEventListener('click', () => openGameModal(btn.dataset.openGame, 'games')));
+            grid.querySelectorAll('[data-open-game]').forEach(btn => btn.addEventListener('click', () => openGameModal(btn.dataset.openGame, btn.dataset.source || 'games')));
         }
 
         function renderGames() {
@@ -943,7 +976,7 @@
             const countLabel = document.getElementById('catalog-count-label');
             const q = currentSearch.toLowerCase();
 
-            const filtered = allGames.filter(g => {
+            let filtered = allGames.filter(g => {
                 const catOk = currentCategory === 'Todos' || g.category === currentCategory;
                 const subOk = currentSubcategory === 'Todas' || (g.genre || '') === currentSubcategory;
                 const searchOk = !q
@@ -953,21 +986,49 @@
                 return catOk && subOk && searchOk;
             });
 
+            if (currentSort === 'downloads') {
+                filtered = [...filtered].sort((a, b) => Number(b.downloads || 0) - Number(a.downloads || 0));
+            } else if (currentSort === 'alpha') {
+                filtered = [...filtered].sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'es'));
+            } else {
+                filtered = [...filtered].reverse();
+            }
+
             countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'título' : 'títulos'}`;
 
             if (!filtered.length) {
-                grid.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-textMuted border border-dashed border-border rounded-sm">Sin resultados.</div>`;
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 px-4 text-center space-y-3 border border-dashed border-border rounded-sm">
+                        <div class="text-sm text-textMuted">Sin resultados para tu búsqueda o filtro.</div>
+                        <div class="flex flex-wrap items-center justify-center gap-2">
+                            <button id="btn-clear-catalog-filters" type="button" class="px-3.5 py-1.5 bg-surface hover:bg-surfaceHover border border-border rounded-sm text-xs font-medium text-white">Limpiar filtros</button>
+                            <button id="btn-empty-request" type="button" class="px-3.5 py-1.5 bg-crimson hover:bg-crimsonDark rounded-sm text-xs font-semibold text-white">Pedir juego</button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('btn-clear-catalog-filters')?.addEventListener('click', () => {
+                    currentCategory = 'Todos';
+                    currentSubcategory = 'Todas';
+                    currentSearch = '';
+                    document.getElementById('search-input').value = '';
+                    document.getElementById('home-search-input').value = '';
+                    updateCategoryButtons();
+                    renderGames();
+                });
+                document.getElementById('btn-empty-request')?.addEventListener('click', () => setView('requests'));
                 return;
             }
+
             grid.innerHTML = filtered.map(game => {
                 const safeCover = sanitizeUrl(game.cover);
                 const hasCover = safeCover !== '#';
                 const badgeText = game.badge || '';
                 const downloads = Number(game.downloads || 0);
+                const fallbackLabel = game.category || game.title || 'GAME WORLD';
                 return `
-                    <button data-open-game="${escapeHtml(game.id)}" type="button" class="group bg-bg border border-border hover:bg-surfaceHover rounded-sm overflow-hidden flex flex-col text-left card-tile">
+                    <button data-open-game="${escapeHtml(game.id)}" data-source="games" type="button" class="group bg-bg border border-border hover:bg-surfaceHover rounded-sm overflow-hidden flex flex-col text-left card-tile">
                         <div class="relative aspect-[4/3] bg-surface flex items-center justify-center border-b border-border overflow-hidden w-full">
-                            ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">` : `<span class="mono-data text-xs uppercase text-textMuted">${escapeHtml(game.category || '')}</span>`}
+                            ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback(fallbackLabel))}">` : renderCoverFallback(fallbackLabel)}
                             <span class="absolute top-2 left-2 px-1.5 py-0.5 text-[10px] mono-data font-semibold bg-crimson text-white rounded-sm">${escapeHtml(game.category || '')}</span>
                             ${badgeText ? `<span class="absolute top-2 right-2 px-1.5 py-0.5 text-[10px] mono-data bg-black/80 border border-white/15 text-white rounded-sm">${escapeHtml(badgeText)}</span>` : ''}
                         </div>
@@ -981,7 +1042,7 @@
                     </button>
                 `;
             }).join('');
-            grid.querySelectorAll('[data-open-game]').forEach(btn => btn.addEventListener('click', () => openGameModal(btn.dataset.openGame, 'games')));
+            grid.querySelectorAll('[data-open-game]').forEach(btn => btn.addEventListener('click', () => openGameModal(btn.dataset.openGame, btn.dataset.source || 'games')));
         }
 
         function renderCommunityAndLeaderboard() {
@@ -994,10 +1055,11 @@
                 grid.innerHTML = approved.map(item => {
                     const safeCover = sanitizeUrl(item.cover);
                     const hasCover = safeCover !== '#';
+                    const fallbackLabel = item.category || item.title || 'APORTE';
                     return `
-                        <button data-open-comm="${escapeHtml(item.id)}" type="button" class="bg-bg border border-border hover:bg-surfaceHover rounded-sm overflow-hidden flex flex-col text-left card-tile">
+                        <button data-open-game="${escapeHtml(item.id)}" data-source="community" type="button" class="bg-bg border border-border hover:bg-surfaceHover rounded-sm overflow-hidden flex flex-col text-left card-tile">
                             <div class="h-32 bg-surface border-b border-border overflow-hidden flex items-center justify-center w-full">
-                                ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover">` : `<span class="mono-data text-xs uppercase text-textMuted">${escapeHtml(item.category || '')}</span>`}
+                                ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback(fallbackLabel))}">` : renderCoverFallback(fallbackLabel)}
                             </div>
                             <div class="p-3.5 flex flex-col flex-grow gap-1.5 w-full">
                                 <div class="flex items-center justify-between text-[11px] mono-data">
@@ -1010,7 +1072,7 @@
                         </button>
                     `;
                 }).join('');
-                grid.querySelectorAll('[data-open-comm]').forEach(btn => btn.addEventListener('click', () => openGameModal(btn.dataset.openComm, 'community')));
+                grid.querySelectorAll('[data-open-game]').forEach(btn => btn.addEventListener('click', () => openGameModal(btn.dataset.openGame, btn.dataset.source || 'community')));
             }
 
             const counts = new Map();
@@ -1034,7 +1096,7 @@
                         <span class="mono-data font-bold ${idx === 0 ? 'text-crimson' : 'text-textMuted'}">#${idx + 1}</span>
                         <span class="font-medium text-white truncate">${escapeHtml(row.name)}</span>
                     </div>
-                    <span class="mono-data text-textMuted shrink-0">${row.total} ${row.total === 1 ? 'juego' : 'juegos'}</span>
+                    <span class="mono-data text-textMuted shrink-0">${row.total} ${row.total === 1 ? 'aporte' : 'aportes'}</span>
                 </div>
             `).join('');
         }
@@ -1167,7 +1229,7 @@
                 : 'Inicia sesión para comentar';
 
             document.getElementById('modal-game-desc').textContent = game.description || '';
-            document.getElementById('modal-game-reqs').textContent = game.reqs || 'No especificados';
+            document.getElementById('modal-game-reqs').innerHTML = formatRequirementsHtml(game.reqs);
             const guideSec = document.getElementById('modal-guide-section');
             if (game.guide) {
                 document.getElementById('modal-game-guide').textContent = game.guide;
@@ -1176,15 +1238,16 @@
                 guideSec.classList.add('hidden');
             }
             document.getElementById('modal-game-server').textContent = detectServer(game.link);
+            document.getElementById('modal-game-archive-hint').textContent = detectArchiveHint(game.link);
             document.getElementById('modal-game-download').href = sanitizeUrl(game.link);
 
             const coverBox = document.getElementById('modal-game-cover-container');
             const safeCover = sanitizeUrl(game.cover);
+            const fallbackLabel = game.category || game.title || 'GAME WORLD';
             coverBox.innerHTML = safeCover !== '#'
-                ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover">`
-                : `<span class="mono-data text-xs uppercase text-textMuted">${escapeHtml(game.category || '')}</span>`;
+                ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(game.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback(fallbackLabel))}">`
+                : renderCoverFallback(fallbackLabel);
 
-            // Capturas de pantalla
             const rawShots = Array.isArray(game.screenshots) ? game.screenshots : [];
             activeScreenshots = rawShots.map(u => sanitizeUrl(u)).filter(u => u !== '#').slice(0, 4);
             const shotsSec = document.getElementById('modal-screenshots-section');
@@ -1193,7 +1256,7 @@
                 shotsSec.classList.remove('hidden');
                 shotsGrid.innerHTML = activeScreenshots.map((src, i) => `
                     <button data-shot-idx="${i}" type="button" class="aspect-video bg-bg border border-border rounded-sm overflow-hidden hover:border-crimson">
-                        <img src="${escapeHtml(src)}" alt="Captura ${i + 1}" class="w-full h-full object-cover">
+                        <img src="${escapeHtml(src)}" alt="Captura ${i + 1}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback('CAPTURA ' + (i + 1)))}">
                     </button>
                 `).join('');
                 shotsGrid.querySelectorAll('[data-shot-idx]').forEach(btn => {
@@ -1342,7 +1405,9 @@
             }));
 
             list.querySelectorAll('[data-delete-game]').forEach(btn => btn.addEventListener('click', async () => {
-                await deleteDoc(doc(gamesCol, btn.dataset.deleteGame));
+                const targetId = btn.dataset.deleteGame;
+                await deleteDoc(doc(gamesCol, targetId));
+                if (activeGameId === targetId && activeSource === 'games') closeGameModal();
                 showToast('Juego eliminado.');
             }));
         }
@@ -1359,17 +1424,24 @@
 
             list.innerHTML = allSubmissions.map(s => {
                 const isApproved = s.status === 'approved';
+                const safeCover = sanitizeUrl(s.cover);
+                const hasCover = safeCover !== '#';
                 return `
                     <div class="bg-bg border border-border rounded-sm p-3.5 flex flex-wrap items-start justify-between gap-3">
-                        <div class="space-y-1">
-                            <div class="text-sm font-semibold text-white flex items-center gap-2">
-                                <span>${escapeHtml(s.title || '')}</span>
-                                <span class="px-1.5 py-0.5 text-[10px] mono-data rounded-sm bg-surface border border-border text-white">${isApproved ? 'APROBADO' : 'PENDIENTE'}</span>
+                        <div class="flex items-start gap-3 min-w-0">
+                            <div class="w-16 h-12 bg-surface border border-border rounded-sm overflow-hidden shrink-0 flex items-center justify-center">
+                                ${hasCover ? `<img src="${escapeHtml(safeCover)}" alt="${escapeHtml(s.title)}" class="w-full h-full object-cover" onerror="this.outerHTML=${JSON.stringify(renderCoverFallback('IMG'))}">` : renderCoverFallback('IMG')}
                             </div>
-                            <div class="text-xs mono-data text-textMuted">Por: ${escapeHtml(s.author || 'Usuario')} · ${escapeHtml(s.category || '')} · ${escapeHtml(s.size || '')}</div>
-                            <div class="text-xs text-textMuted break-all">${escapeHtml(s.link || '')}</div>
+                            <div class="space-y-1 min-w-0">
+                                <div class="text-sm font-semibold text-white flex items-center gap-2 flex-wrap">
+                                    <span>${escapeHtml(s.title || '')}</span>
+                                    <span class="px-1.5 py-0.5 text-[10px] mono-data rounded-sm bg-surface border border-border text-white">${isApproved ? 'APROBADO' : 'PENDIENTE'}</span>
+                                </div>
+                                <div class="text-xs mono-data text-textMuted">Por: ${escapeHtml(s.author || 'Usuario')} · ${escapeHtml(s.category || '')} · ${escapeHtml(s.size || '')}</div>
+                                <div class="text-xs text-textMuted break-all">${escapeHtml(s.link || '')}</div>
+                            </div>
                         </div>
-                        <div class="flex gap-2">
+                        <div class="flex gap-2 shrink-0">
                             ${!isApproved ? `<button data-approve-sub="${escapeHtml(s.id)}" type="button" class="px-2.5 py-1 bg-crimson text-white font-semibold rounded-sm text-xs">Aprobar</button>` : ''}
                             <button data-delete-sub="${escapeHtml(s.id)}" type="button" class="px-2.5 py-1 bg-surface border border-border rounded-sm text-xs text-red-400">Borrar</button>
                         </div>
@@ -1383,7 +1455,9 @@
             }));
 
             list.querySelectorAll('[data-delete-sub]').forEach(btn => btn.addEventListener('click', async () => {
-                await deleteDoc(doc(submissionsCol, btn.dataset.deleteSub));
+                const targetId = btn.dataset.deleteSub;
+                await deleteDoc(doc(submissionsCol, targetId));
+                if (activeGameId === targetId && activeSource === 'community') closeGameModal();
                 showToast('Aporte eliminado.');
             }));
         }
@@ -1461,6 +1535,11 @@
             if (e.key === 'Enter') { e.preventDefault(); runHomeSearch(); }
         });
 
+        document.getElementById('catalog-sort').addEventListener('change', e => {
+            currentSort = e.target.value;
+            renderGames();
+        });
+
         document.getElementById('btn-menu-dropdown').addEventListener('click', e => {
             e.stopPropagation();
             document.getElementById('menu-dropdown').classList.toggle('hidden');
@@ -1512,6 +1591,7 @@
 
         function closeGameModal() {
             document.getElementById('game-modal').classList.add('hidden');
+            activeGameId = null;
             if (unsubscribeComments) {
                 unsubscribeComments();
                 unsubscribeComments = null;
@@ -1582,7 +1662,7 @@
             try {
                 await addDoc(submissionsCol, payload);
                 e.target.reset();
-                showToast('Enviado. Queda pendiente de aprobación.');
+                showToast('Aporte enviado. Queda pendiente de aprobación.');
             } catch (err) {
                 showToast('Error al enviar: ' + err.message, 'error');
             }
