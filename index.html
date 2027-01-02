@@ -576,6 +576,9 @@
                             </button>
                         </div>
 
+                        <!-- Enlaces extra personalizados (OBB, DATA, APK 2, etc.) -->
+                        <div id="modal-extra-links-box" class="hidden flex flex-wrap gap-2 pt-1"></div>
+
                         <div id="modal-mirrors-box" class="hidden flex flex-wrap gap-2 pt-1"></div>
 
                         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono-data text-textMuted pt-1">
@@ -765,8 +768,22 @@
                             <input id="g-size" type="text" required placeholder="Peso * (ej: 850 MB)" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-sm mono-data text-textMain">
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <input id="g-link" type="url" required placeholder="Enlace directo *" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-sm text-textMain">
+                            <input id="g-link" type="url" required placeholder="Enlace directo principal (ej: APK) *" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-sm text-textMain">
                             <input id="g-cover" type="url" placeholder="URL de portada (opcional)" class="bg-surface border border-border rounded-sm px-3 py-1.5 text-sm text-textMain">
+                        </div>
+
+                        <!-- Enlaces extra con nombre personalizado (OBB, DATA, APK 2, etc.) -->
+                        <div class="bg-surface/60 border border-border rounded-sm p-3 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-xs font-semibold text-white">Enlaces extra (Ports / APK + OBB / DATA)</div>
+                                    <div class="text-[11px] mono-data text-textMuted">Cada fila crea un botón en la ficha con el nombre que escribas.</div>
+                                </div>
+                                <button id="btn-add-extra-link" type="button" class="px-2.5 py-1 bg-bg hover:bg-surfaceHover border border-border rounded-sm text-xs mono-data text-emerald shrink-0">
+                                    + Agregar enlace
+                                </button>
+                            </div>
+                            <div id="extra-links-container" class="space-y-2"></div>
                         </div>
 
                         <details id="admin-extra-fields" class="border border-border rounded-sm bg-surface/50 p-3 space-y-3">
@@ -945,6 +962,49 @@
             try {
                 return new Date(ts).toLocaleString('es', { dateStyle: 'short', timeStyle: 'short' });
             } catch { return ''; }
+        }
+
+        function renderExtraLinkRow(label = '', url = '') {
+            const container = document.getElementById('extra-links-container');
+            if (!container) return;
+            const row = document.createElement('div');
+            row.className = 'extra-link-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center';
+            row.innerHTML = `
+                <input type="text" value="${escapeHtml(label)}" placeholder="Nombre del botón (ej: Descargar OBB)" class="extra-link-label sm:col-span-4 bg-bg border border-border rounded-sm px-2.5 py-1.5 text-xs text-textMain focus:outline-none focus:border-crimson">
+                <input type="url" value="${escapeHtml(url)}" placeholder="https://enlace-obb-o-data..." class="extra-link-url sm:col-span-7 bg-bg border border-border rounded-sm px-2.5 py-1.5 text-xs text-textMain focus:outline-none focus:border-crimson">
+                <button type="button" class="btn-remove-extra-link sm:col-span-1 py-1.5 px-2 bg-bg hover:bg-surfaceHover border border-border rounded-sm text-xs mono-data text-red-400">✕</button>
+            `;
+            row.querySelector('.btn-remove-extra-link').addEventListener('click', () => row.remove());
+            container.appendChild(row);
+        }
+
+        function setExtraLinksForm(items = []) {
+            const container = document.getElementById('extra-links-container');
+            if (!container) return;
+            container.innerHTML = '';
+            const safeItems = Array.isArray(items) ? items : [];
+            safeItems.forEach(item => {
+                if (item && (item.label || item.url)) {
+                    renderExtraLinkRow(item.label || '', item.url || '');
+                }
+            });
+        }
+
+        function readExtraLinksFromForm() {
+            const rows = document.querySelectorAll('#extra-links-container .extra-link-row');
+            const result = [];
+            rows.forEach((row, idx) => {
+                const rawLabel = row.querySelector('.extra-link-label')?.value.trim() || '';
+                const rawUrl = row.querySelector('.extra-link-url')?.value.trim() || '';
+                const safeUrl = sanitizeUrl(rawUrl);
+                if (safeUrl !== '#') {
+                    result.push({
+                        label: rawLabel || `Enlace extra ${idx + 1}`,
+                        url: safeUrl
+                    });
+                }
+            });
+            return result.slice(0, 8);
         }
 
         function renderCoverMedia(url, alt, label, imgClass = 'w-full h-full object-cover') {
@@ -1537,6 +1597,34 @@
             const guideSec = document.getElementById('modal-guide-section');
             if (game.guide) { document.getElementById('modal-game-guide').textContent = game.guide; guideSec.classList.remove('hidden'); } else guideSec.classList.add('hidden');
 
+            const extraBox = document.getElementById('modal-extra-links-box');
+            const extraLinks = Array.isArray(game.extraLinks)
+                ? game.extraLinks
+                    .map((item, idx) => ({
+                        label: String(item?.label || `Enlace extra ${idx + 1}`).trim(),
+                        url: sanitizeUrl(item?.url || '')
+                    }))
+                    .filter(item => item.url !== '#')
+                : [];
+            if (extraLinks.length) {
+                extraBox.classList.remove('hidden');
+                extraBox.innerHTML = extraLinks.map(item => `
+                    <a data-extra-download="1" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-surface hover:bg-surfaceHover border border-emerald/50 rounded-sm text-xs font-semibold text-emerald flex items-center gap-1.5">
+                        <span>${escapeHtml(item.label)}</span>
+                        <span class="mono-data text-[10px] opacity-80">↗</span>
+                    </a>
+                `).join('');
+                extraBox.querySelectorAll('[data-extra-download]').forEach(linkEl => {
+                    linkEl.addEventListener('click', () => {
+                        const labelText = linkEl.textContent?.replace('↗', '').trim() || 'Enlace extra';
+                        logActivity('extra_download_click', source, id, `${game.title || ''} — ${labelText}`);
+                    });
+                });
+            } else {
+                extraBox.classList.add('hidden');
+                extraBox.innerHTML = '';
+            }
+
             const mirrorsBox = document.getElementById('modal-mirrors-box');
             const mirrors = Array.isArray(game.mirrors) ? game.mirrors.map(sanitizeUrl).filter(u => u !== '#') : [];
             if (mirrors.length) {
@@ -1750,6 +1838,10 @@
             document.getElementById(id).addEventListener('input', saveDraft);
         });
 
+        document.getElementById('btn-add-extra-link').addEventListener('click', () => {
+            renderExtraLinkRow('', '');
+        });
+
         document.getElementById('btn-toggle-quick-mode').addEventListener('click', () => {
             quickMode = !quickMode;
             document.getElementById('btn-toggle-quick-mode').textContent = quickMode ? 'Modo: Rápido' : 'Modo: Completo';
@@ -1774,6 +1866,7 @@
             document.getElementById('admin-game-form').reset();
             document.getElementById('g-category').value = keepCat;
             document.getElementById('edit-game-id').value = '';
+            setExtraLinksForm([]);
             document.getElementById('game-form-title').textContent = 'Publicar juego';
             document.getElementById('btn-cancel-edit').classList.add('hidden');
             populateGenreSelect(keepCat);
@@ -1809,6 +1902,7 @@
                         <div class="text-sm font-medium text-white flex items-center gap-2">
                             <span>${escapeHtml(g.title || '')}</span>
                             ${g.isTop ? `<span class="px-1.5 py-0.5 text-[10px] mono-data bg-crimson text-white rounded-sm">TOP</span>` : ''}
+                            ${Array.isArray(g.extraLinks) && g.extraLinks.length ? `<span class="px-1.5 py-0.5 text-[10px] mono-data bg-surface border border-emerald/40 text-emerald rounded-sm">+${g.extraLinks.length} link</span>` : ''}
                         </div>
                         <div class="text-xs mono-data text-textMuted">${escapeHtml(g.category || '')}${g.genre ? ` · ${escapeHtml(g.genre)}` : ''} · ${escapeHtml(normalizeSize(g.size || ''))} · ${Number(g.downloads || 0)} desc. · ✓ ${Number(g.worksCount || 0)}</div>
                     </div>
@@ -1842,6 +1936,7 @@
                 document.getElementById('g-reqs').value = g.reqs || '';
                 document.getElementById('g-desc').value = g.description || '';
                 document.getElementById('g-guide').value = g.guide || '';
+                setExtraLinksForm(g.extraLinks || []);
                 document.getElementById('game-form-title').textContent = 'Clonar juego';
                 document.getElementById('btn-cancel-edit').classList.remove('hidden');
                 showToast('Clonado en el formulario. Cambia link o versión y guarda.');
@@ -1858,6 +1953,7 @@
                 document.getElementById('g-lang').value = g.lang || 'ES';
                 document.getElementById('g-size').value = normalizeSize(g.size || '');
                 document.getElementById('g-link').value = g.link || '';
+                setExtraLinksForm(g.extraLinks || []);
                 document.getElementById('g-mirrors').value = Array.isArray(g.mirrors) ? g.mirrors.join(', ') : '';
                 document.getElementById('g-password').value = g.password || '';
                 document.getElementById('g-cover').value = g.cover || '';
@@ -1966,6 +2062,7 @@
             const labels = {
                 open_link: { text: 'ENTRÓ A FICHA', cls: 'text-textMain' },
                 download_click: { text: 'TOCÓ DESCARGA', cls: 'text-emerald' },
+                extra_download_click: { text: 'TOCÓ ENLACE EXTRA', cls: 'text-emerald' },
                 works_vote: { text: 'VOTÓ FUNCIONA', cls: 'text-crimson' }
             };
             list.innerHTML = allActivity.map(ev => {
@@ -2156,6 +2253,7 @@
             const editId = document.getElementById('edit-game-id').value;
             const screenshots = (document.getElementById('g-screenshots').value || '').split(/\n|,/).map(s => s.trim()).filter(Boolean).slice(0, 4);
             const mirrors = (document.getElementById('g-mirrors').value || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 3);
+            const extraLinks = readExtraLinksFromForm();
             const payload = {
                 title: document.getElementById('g-title').value.trim(),
                 category: document.getElementById('g-category').value,
@@ -2163,6 +2261,7 @@
                 lang: document.getElementById('g-lang').value || 'ES',
                 size: normalizeSize(document.getElementById('g-size').value.trim()),
                 link: document.getElementById('g-link').value.trim(),
+                extraLinks,
                 mirrors,
                 password: document.getElementById('g-password').value.trim(),
                 cover: document.getElementById('g-cover').value.trim(),
