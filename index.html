@@ -69,7 +69,71 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col pb-14 md:pb-0">
+<body class="min-h-screen flex flex-col pb-14 md:pb-0 overflow-hidden">
+    <!-- Puerta obligatoria con usuario, correo y contraseña -->
+    <div id="gate-overlay" class="fixed inset-0 z-[200] bg-[#0a0a0a] flex items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-md bg-surface border border-border rounded-sm shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-[#141414] border-b border-border flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <img
+                        src="https://github.com/zamx0bit-rgb/game-world/blob/main/b0057013-704d-4664-82da-13b1db701b17.jpg?raw=true"
+                        alt="Logo GAME WORLD"
+                        class="w-8 h-8 rounded-sm object-cover border border-border shrink-0"
+                        decoding="async"
+                        onerror="this.classList.add('hidden')"
+                    >
+                    <div>
+                        <div class="text-[10px] mono-data uppercase tracking-widest text-crimson font-semibold">Acceso obligatorio</div>
+                        <h1 class="text-xl font-extrabold text-white tracking-tight leading-none">GAME<span class="text-crimson">WORLD</span></h1>
+                    </div>
+                </div>
+                <span class="px-2 py-0.5 text-[10px] mono-data bg-bg border border-border rounded-sm text-textMuted shrink-0">Correo requerido</span>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <p class="text-xs text-textMuted leading-relaxed">
+                    Crea tu cuenta o inicia sesión para entrar al catálogo, comentar, votar <span class="text-emerald font-medium">Funciona</span> y contar descargas una vez por usuario.
+                </p>
+
+                <div class="grid grid-cols-2 border border-border rounded-sm overflow-hidden text-xs font-semibold">
+                    <button id="gate-mode-signup" type="button" class="py-2.5 bg-crimson text-white">Registrarse</button>
+                    <button id="gate-mode-signin" type="button" class="py-2.5 bg-bg text-textMuted hover:text-white">Iniciar sesión</button>
+                </div>
+
+                <form id="gate-form" class="space-y-3">
+                    <div id="gate-username-box">
+                        <label for="gate-username" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Usuario</label>
+                        <input id="gate-username" type="text" required minlength="2" maxlength="30" autocomplete="username" placeholder="Ej: mateo_99" class="w-full bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain focus:outline-none focus:border-crimson">
+                    </div>
+
+                    <div>
+                        <label for="gate-email" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Correo electrónico</label>
+                        <input id="gate-email" type="email" required autocomplete="email" placeholder="tu@correo.com" class="w-full bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain focus:outline-none focus:border-crimson">
+                    </div>
+
+                    <div>
+                        <label for="gate-password" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Contraseña</label>
+                        <div class="flex gap-1.5">
+                            <input id="gate-password" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres" class="flex-1 bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain focus:outline-none focus:border-crimson">
+                            <button id="gate-toggle-pass" type="button" class="px-3 bg-bg border border-border rounded-sm text-xs mono-data text-textMuted hover:text-white">Ver</button>
+                        </div>
+                    </div>
+
+                    <p id="gate-error" class="hidden text-xs text-red-400 bg-red-950/40 border border-red-900/60 rounded-sm p-2.5"></p>
+
+                    <button id="gate-submit" type="submit" class="w-full py-2.5 bg-crimson hover:bg-crimsonDark text-white font-bold text-sm rounded-sm">
+                        Crear cuenta y entrar
+                    </button>
+                </form>
+
+                <div class="flex items-center justify-between text-[11px] mono-data text-textMuted pt-1 border-t border-border">
+                    <button id="gate-reset-email" type="button" class="hover:text-white underline">Recuperar contraseña</button>
+                    <span>Sesión guardada</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
     <header class="sticky top-0 z-40 bg-[#0d0d0d] border-b border-border">
@@ -565,9 +629,9 @@
                         <span id="comments-count-label" class="text-xs mono-data text-textMuted">0</span>
                     </div>
                     <form id="comment-form" class="space-y-2">
-                        <textarea id="comment-input" rows="2" required placeholder="Escribe un comentario sobre el juego..." class="w-full bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain placeholder-textMuted resize-none focus:outline-none focus:border-crimson"></textarea>
+                        <textarea id="comment-input" rows="2" required maxlength="1000" placeholder="Escribe un comentario sobre el juego..." class="w-full bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain placeholder-textMuted resize-none focus:outline-none focus:border-crimson"></textarea>
                         <div class="flex items-center justify-between gap-2">
-                            <span id="comment-author-hint" class="text-[11px] mono-data text-textMuted">Inicia sesión para comentar</span>
+                            <span id="comment-author-hint" class="text-[11px] mono-data text-textMuted"></span>
                             <button type="submit" id="btn-submit-comment" class="px-4 py-1.5 bg-bg hover:bg-surfaceHover border border-border rounded-sm text-xs font-medium text-white">Comentar</button>
                         </div>
                     </form>
@@ -600,7 +664,7 @@
                         decoding="async"
                         onerror="this.classList.add('hidden')"
                     >
-                    <h3 id="auth-modal-title" class="text-base font-bold text-white">Inicio de sesión</h3>
+                    <h3 id="auth-modal-title" class="text-base font-bold text-white">Mi cuenta</h3>
                 </div>
                 <div class="flex items-center gap-2">
                     <button id="btn-logout" type="button" class="hidden px-3 py-1 text-xs mono-data bg-bg border border-border rounded-sm text-textMuted hover:text-white">Cerrar sesión</button>
@@ -608,35 +672,7 @@
                 </div>
             </div>
 
-            <div id="auth-login-view" class="p-6 max-w-md mx-auto space-y-4">
-                <div class="grid grid-cols-2 border border-border rounded-sm overflow-hidden text-xs font-semibold">
-                    <button id="mode-signin" type="button" class="py-2 bg-crimson text-white">Iniciar sesión</button>
-                    <button id="mode-signup" type="button" class="py-2 bg-bg text-textMuted hover:text-white">Crear cuenta</button>
-                </div>
-                <form id="auth-form" class="space-y-3">
-                    <div id="signup-name-wrapper" class="hidden">
-                        <label for="auth-name" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Nombre o apodo</label>
-                        <input id="auth-name" type="text" placeholder="Ej: Mateo" class="w-full bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain focus:outline-none focus:border-crimson">
-                    </div>
-                    <div>
-                        <label for="auth-email" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Correo</label>
-                        <input id="auth-email" type="email" required autocomplete="email" placeholder="correo@ejemplo.com" class="w-full bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain focus:outline-none focus:border-crimson">
-                    </div>
-                    <div>
-                        <label for="auth-password" class="block text-[11px] mono-data uppercase text-textMuted mb-1">Contraseña</label>
-                        <div class="flex gap-1.5">
-                            <input id="auth-password" type="password" required autocomplete="current-password" placeholder="Contraseña" class="flex-1 bg-bg border border-border rounded-sm px-3 py-2 text-sm text-textMain focus:outline-none focus:border-crimson">
-                            <button id="btn-toggle-pass" type="button" class="px-3 bg-bg border border-border rounded-sm text-xs mono-data text-textMuted hover:text-white">Ver</button>
-                        </div>
-                    </div>
-                    <p id="auth-error" class="hidden text-xs text-red-400 bg-red-950/40 border border-red-900/50 rounded-sm p-2"></p>
-                    <button type="submit" id="btn-auth-submit" class="w-full px-4 py-2.5 bg-crimson hover:bg-crimsonDark text-white font-semibold text-sm rounded-sm">Iniciar sesión</button>
-                </form>
-                <div class="flex items-center justify-between text-[11px] mono-data text-textMuted pt-1">
-                    <button id="btn-reset-pass" type="button" class="hover:text-white underline">Olvidé mi contraseña (enlace)</button>
-                    <span>Sesión guardada</span>
-                </div>
-            </div>
+            <div id="auth-login-view" class="hidden p-6 max-w-md mx-auto space-y-4"></div>
 
             <div id="member-profile-view" class="hidden p-6 max-w-md mx-auto space-y-4">
                 <div class="bg-bg border border-border rounded-sm p-4 space-y-1">
@@ -852,6 +888,9 @@
         let allRequests = [];
         let allSubmissions = [];
         let allActivity = [];
+        let unsubscribeGames = null;
+        let unsubscribeSubmissions = null;
+        let unsubscribeRequests = null;
         let unsubscribeActivity = null;
         let currentComments = [];
         let unsubscribeComments = null;
@@ -871,7 +910,7 @@
         let galleryIndex = 0;
         let currentUser = null;
         let isOwner = false;
-        let authMode = 'signin';
+        let gateMode = 'signup';
         let pendingUploadAfterLogin = false;
         let quickMode = true;
         let lastCommentAt = 0;
@@ -986,18 +1025,67 @@
             localStorage.setItem(getActionKey(prefix, source, gameId), '1');
         }
 
-        async function logActivity(type, source, gameId, title) {
+        function syncGateUi() {
+            const isSignup = gateMode === 'signup';
+            document.getElementById('gate-mode-signup').className = isSignup ? 'py-2.5 bg-crimson text-white' : 'py-2.5 bg-bg text-textMuted hover:text-white';
+            document.getElementById('gate-mode-signin').className = !isSignup ? 'py-2.5 bg-crimson text-white' : 'py-2.5 bg-bg text-textMuted hover:text-white';
+            document.getElementById('gate-username-box').classList.toggle('hidden', !isSignup);
+            document.getElementById('gate-username').required = isSignup;
+            document.getElementById('gate-submit').textContent = isSignup ? 'Crear cuenta y entrar' : 'Iniciar sesión y entrar';
+            document.getElementById('gate-error').classList.add('hidden');
+        }
+
+        document.getElementById('gate-mode-signup').addEventListener('click', () => { gateMode = 'signup'; syncGateUi(); });
+        document.getElementById('gate-mode-signin').addEventListener('click', () => { gateMode = 'signin'; syncGateUi(); });
+
+        document.getElementById('gate-toggle-pass').addEventListener('click', () => {
+            const inp = document.getElementById('gate-password');
+            const isPwd = inp.type === 'password';
+            inp.type = isPwd ? 'text' : 'password';
+            document.getElementById('gate-toggle-pass').textContent = isPwd ? 'Ocultar' : 'Ver';
+        });
+
+        document.getElementById('gate-reset-email').addEventListener('click', async () => {
+            const email = document.getElementById('gate-email').value.trim();
+            if (!email) { showToast('Escribe tu correo electrónico arriba primero.', 'error'); return; }
+            try { await sendPasswordResetEmail(auth, email); showToast('Enlace de recuperación enviado al correo.'); }
+            catch (err) { showToast('Error: ' + err.message, 'error'); }
+        });
+
+        document.getElementById('gate-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById('gate-error');
+            errEl.classList.add('hidden');
+            const email = document.getElementById('gate-email').value.trim();
+            const password = document.getElementById('gate-password').value;
+            const username = document.getElementById('gate-username').value.trim();
             try {
-                const actorLabel = currentUser
-                    ? (isOwner ? 'Admin' : (currentUser.displayName || currentUser.email?.split('@')[0] || 'Usuario'))
-                    : 'Invitado';
+                if (gateMode === 'signup') {
+                    const cred = await createUserWithEmailAndPassword(auth, email, password);
+                    if (username) await updateProfile(cred.user, { displayName: username });
+                    showToast('Cuenta creada.');
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    showToast('Sesión iniciada.');
+                }
+                document.getElementById('gate-form').reset();
+            } catch (err) {
+                errEl.textContent = err.message || 'No se pudo completar el acceso.';
+                errEl.classList.remove('hidden');
+            }
+        });
+
+        async function logActivity(type, source, gameId, title) {
+            if (!currentUser) return;
+            try {
+                const actorLabel = isOwner ? 'Admin' : (currentUser.displayName || currentUser.email?.split('@')[0] || 'Usuario');
                 await addDoc(activityCol, {
                     type,
                     source,
                     gameId,
                     title: title || '',
                     actor: actorLabel,
-                    uid: currentUser?.uid || null,
+                    uid: currentUser.uid,
                     createdAt: Date.now()
                 });
             } catch {}
@@ -1042,12 +1130,7 @@
         }
 
         function openUploadWindow() {
-            if (!currentUser) {
-                pendingUploadAfterLogin = true;
-                openAuthModal('signin');
-                showToast('Inicia sesión para abrir Subir aporte.');
-                return;
-            }
+            if (!currentUser) return;
             pendingUploadAfterLogin = false;
             document.getElementById('auth-modal').classList.add('hidden');
             VIEW_ORDER.forEach(v => document.getElementById(`view-${v}`)?.classList.add('hidden'));
@@ -1062,19 +1145,8 @@
             setView(currentView === 'home' ? 'home' : currentView);
         }
 
-        function setAuthMode(mode) {
-            authMode = mode;
-            const isSignup = mode === 'signup';
-            document.getElementById('mode-signin').className = !isSignup ? 'py-2 bg-crimson text-white' : 'py-2 bg-bg text-textMuted hover:text-white';
-            document.getElementById('mode-signup').className = isSignup ? 'py-2 bg-crimson text-white' : 'py-2 bg-bg text-textMuted hover:text-white';
-            document.getElementById('signup-name-wrapper').classList.toggle('hidden', !isSignup);
-            document.getElementById('auth-name').required = isSignup;
-            document.getElementById('btn-auth-submit').textContent = isSignup ? 'Crear cuenta' : 'Iniciar sesión';
-            document.getElementById('auth-error').classList.add('hidden');
-        }
-
-        function openAuthModal(preferredMode = 'signin') {
-            if (!currentUser) setAuthMode(preferredMode);
+        function openAuthModal() {
+            if (!currentUser) return;
             document.getElementById('auth-modal').classList.remove('hidden');
         }
 
@@ -1406,18 +1478,12 @@
             }, () => { currentComments = []; renderComments(); });
         }
 
-        function subscribeActivityIfOwner() {
-            if (unsubscribeActivity) { unsubscribeActivity(); unsubscribeActivity = null; }
-            if (!isOwner) {
-                allActivity = [];
-                renderAdminActivity();
-                return;
-            }
-            const q = query(activityCol, limit(120));
-            unsubscribeActivity = onSnapshot(q, snap => {
-                allActivity = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                renderAdminActivity();
-            }, () => { allActivity = []; renderAdminActivity(); });
+        function teardownAllListeners() {
+            [unsubscribeGames, unsubscribeSubmissions, unsubscribeRequests, unsubscribeActivity, unsubscribeComments].forEach(fn => {
+                if (typeof fn === 'function') fn();
+            });
+            unsubscribeGames = unsubscribeSubmissions = unsubscribeRequests = unsubscribeActivity = unsubscribeComments = null;
+            subscribedGameId = null;
         }
 
         function openGallery(idx = 0) {
@@ -1464,7 +1530,7 @@
             updateWorksButtonState();
 
             const authorName = currentUser?.displayName || currentUser?.email?.split('@')[0] || '';
-            document.getElementById('comment-author-hint').textContent = currentUser ? `Comentando como ${authorName}` : 'Inicia sesión para comentar';
+            document.getElementById('comment-author-hint').textContent = currentUser ? `Comentando como ${authorName}` : '';
             document.getElementById('modal-game-desc').textContent = game.description || '';
             document.getElementById('modal-game-reqs').innerHTML = formatRequirementsHtml(game.reqs);
 
@@ -1559,7 +1625,7 @@
         });
 
         document.getElementById('btn-vote-works').addEventListener('click', async () => {
-            if (!activeGameId) return;
+            if (!activeGameId || !currentUser) return;
             const source = activeSource;
             const gameId = activeGameId;
             const title = document.getElementById('modal-game-title').textContent || '';
@@ -1578,11 +1644,6 @@
             countEl.textContent = String(prevCount + 1);
 
             await logActivity('works_vote', source, gameId, title);
-
-            if (!currentUser) {
-                showToast('Voto registrado en este dispositivo (inicia sesión para guardarlo global).');
-                return;
-            }
 
             try {
                 const targetCol = source === 'community' ? submissionsCol : gamesCol;
@@ -1625,8 +1686,7 @@
 
         document.getElementById('comment-form').addEventListener('submit', async e => {
             e.preventDefault();
-            if (!activeGameId) return;
-            if (!currentUser) { openAuthModal('signin'); showToast('Inicia sesión para comentar.'); return; }
+            if (!activeGameId || !currentUser) return;
             if (Date.now() - lastCommentAt < 10000) { showToast('Espera unos segundos antes de comentar de nuevo.', 'error'); return; }
             const input = document.getElementById('comment-input');
             const text = input.value.trim();
@@ -1641,7 +1701,7 @@
         });
 
         document.getElementById('modal-game-download').addEventListener('click', async () => {
-            if (!activeGameId) return;
+            if (!activeGameId || !currentUser) return;
             const source = activeSource;
             const gameId = activeGameId;
             const title = document.getElementById('modal-game-title').textContent || '';
@@ -1649,12 +1709,11 @@
             await logActivity('download_click', source, gameId, title);
 
             if (hasDoneAction('dl', source, gameId)) {
-                showToast('Descarga abierta (ya contabilizada en tu cuenta/dispositivo).');
+                showToast('Descarga abierta (ya contabilizada en tu cuenta).');
                 return;
             }
             markDoneAction('dl', source, gameId);
 
-            if (!currentUser) return;
             try {
                 const targetCol = source === 'community' ? submissionsCol : gamesCol;
                 await setDoc(doc(db, 'download_receipts', `${source}_${gameId}_${currentUser.uid}`), { source, gameId, uid: currentUser.uid, createdAt: Date.now() });
@@ -1918,7 +1977,7 @@
                             <span class="text-white truncate">${escapeHtml(ev.title || ev.gameId || '')}</span>
                         </div>
                         <div class="text-textMuted shrink-0">
-                            <span>${escapeHtml(ev.actor || 'Invitado')}</span>
+                            <span>${escapeHtml(ev.actor || 'Usuario')}</span>
                             <span class="mx-1">·</span>
                             <span>${escapeHtml(formatTime(ev.createdAt))}</span>
                         </div>
@@ -2022,9 +2081,9 @@
         document.querySelectorAll('.cat-btn').forEach(btn => btn.addEventListener('click', () => { currentCategory = btn.dataset.category; currentSubcategory = 'Todas'; catalogLimit = 20; updateCategoryButtons(); renderGames(); }));
         document.getElementById('search-input').addEventListener('input', e => { currentSearch = e.target.value.trim(); renderGames(); });
         document.getElementById('btn-mobile-menu').addEventListener('click', e => { e.stopPropagation(); document.getElementById('mobile-menu').classList.toggle('hidden'); });
-        document.getElementById('btn-nav-auth').addEventListener('click', () => openAuthModal('signin'));
-        document.getElementById('btn-mobile-auth').addEventListener('click', () => { document.getElementById('mobile-menu').classList.add('hidden'); openAuthModal('signin'); });
-        document.getElementById('btn-bottom-auth').addEventListener('click', () => openAuthModal('signin'));
+        document.getElementById('btn-nav-auth').addEventListener('click', openAuthModal);
+        document.getElementById('btn-mobile-auth').addEventListener('click', () => { document.getElementById('mobile-menu').classList.add('hidden'); openAuthModal(); });
+        document.getElementById('btn-bottom-auth').addEventListener('click', openAuthModal);
 
         window.addEventListener('scroll', () => {
             document.getElementById('btn-scroll-top').classList.toggle('hidden', window.scrollY < 450);
@@ -2045,6 +2104,7 @@
         document.getElementById('gallery-modal').addEventListener('click', e => { if (e.target.id === 'gallery-modal') e.target.classList.add('hidden'); });
 
         document.addEventListener('keydown', e => {
+            if (!currentUser) return;
             if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
                 e.preventDefault();
                 if (currentView !== 'catalog') setView('catalog');
@@ -2064,8 +2124,6 @@
             else document.getElementById('menu-dropdown').classList.add('hidden');
         });
 
-        document.getElementById('mode-signin').addEventListener('click', () => setAuthMode('signin'));
-        document.getElementById('mode-signup').addEventListener('click', () => setAuthMode('signup'));
         document.getElementById('btn-cancel-edit').addEventListener('click', resetGameForm);
         document.getElementById('tab-games').addEventListener('click', () => setAdminTab('games'));
         document.getElementById('tab-community').addEventListener('click', () => setAdminTab('community'));
@@ -2073,23 +2131,9 @@
         document.getElementById('tab-reports').addEventListener('click', () => setAdminTab('reports'));
         document.getElementById('tab-activity').addEventListener('click', () => setAdminTab('activity'));
 
-        document.getElementById('btn-toggle-pass').addEventListener('click', () => {
-            const inp = document.getElementById('auth-password');
-            const isPass = inp.type === 'password';
-            inp.type = isPass ? 'text' : 'password';
-            document.getElementById('btn-toggle-pass').textContent = isPass ? 'Ocultar' : 'Ver';
-        });
-
-        document.getElementById('btn-reset-pass').addEventListener('click', async () => {
-            const email = document.getElementById('auth-email').value.trim();
-            if (!email) { showToast('Escribe tu correo arriba primero.', 'error'); return; }
-            try { await sendPasswordResetEmail(auth, email); showToast('Enlace de recuperación enviado al correo.'); }
-            catch (err) { showToast('Error: ' + err.message, 'error'); }
-        });
-
         document.getElementById('community-submit-form').addEventListener('submit', async e => {
             e.preventDefault();
-            if (!currentUser) { openUploadWindow(); return; }
+            if (!currentUser) return;
             const author = (currentUser.displayName || currentUser.email.split('@')[0] || 'Usuario').trim();
             try {
                 await addDoc(submissionsCol, {
@@ -2148,6 +2192,7 @@
 
         document.getElementById('request-form').addEventListener('submit', async e => {
             e.preventDefault();
+            if (!currentUser) return;
             try {
                 await addDoc(requestsCol, {
                     user: document.getElementById('req-user').value.trim(),
@@ -2159,34 +2204,12 @@
                 document.getElementById('request-confirmation').classList.remove('hidden');
                 const savedNick = document.getElementById('req-user').value;
                 e.target.reset();
-                if (currentUser) document.getElementById('req-user').value = savedNick;
+                document.getElementById('req-user').value = savedNick;
                 showToast('Petición enviada.');
             } catch (err) { showToast('Error al enviar: ' + err.message, 'error'); }
         });
 
         document.getElementById('btn-copy-phone').addEventListener('click', () => { copyToClipboard('+5353265574'); showToast('Número copiado.'); });
-
-        document.getElementById('auth-form').addEventListener('submit', async e => {
-            e.preventDefault();
-            const errEl = document.getElementById('auth-error');
-            errEl.classList.add('hidden');
-            const email = document.getElementById('auth-email').value.trim();
-            const password = document.getElementById('auth-password').value;
-            const nick = document.getElementById('auth-name').value.trim();
-            try {
-                if (authMode === 'signup') {
-                    const cred = await createUserWithEmailAndPassword(auth, email, password);
-                    if (nick) await updateProfile(cred.user, { displayName: nick });
-                    showToast('Cuenta creada.');
-                } else {
-                    await signInWithEmailAndPassword(auth, email, password);
-                    showToast('Sesión iniciada.');
-                }
-                document.getElementById('auth-modal').classList.add('hidden');
-                document.getElementById('auth-form').reset();
-                if (pendingUploadAfterLogin) openUploadWindow();
-            } catch (err) { errEl.textContent = err.message; errEl.classList.remove('hidden'); }
-        });
 
         document.getElementById('profile-name-form').addEventListener('submit', async e => {
             e.preventDefault();
@@ -2202,60 +2225,70 @@
             } catch (err) { showToast('Error al actualizar: ' + err.message, 'error'); }
         });
 
-        document.getElementById('btn-logout').addEventListener('click', () => { closeUploadWindow(); signOut(auth); });
+        document.getElementById('btn-logout').addEventListener('click', () => { closeUploadWindow(); closeAuthModal(); signOut(auth); });
 
         onAuthStateChanged(auth, user => {
             currentUser = user || null;
             isOwner = Boolean(user && user.email === OWNER_EMAIL);
+            const gate = document.getElementById('gate-overlay');
             const dot = document.getElementById('auth-status-dot');
             const navLabel = document.getElementById('auth-nav-label');
             const logoutBtn = document.getElementById('btn-logout');
+
             if (!user) {
+                teardownAllListeners();
+                document.body.classList.add('overflow-hidden');
+                gate.classList.remove('hidden');
+                syncGateUi();
                 dot.className = 'w-1.5 h-1.5 rounded-full bg-textMuted shrink-0';
                 navLabel.textContent = 'Cuenta';
-                document.getElementById('auth-modal-title').textContent = 'Inicio de sesión';
                 logoutBtn.classList.add('hidden');
-                document.getElementById('auth-login-view').classList.remove('hidden');
                 document.getElementById('member-profile-view').classList.add('hidden');
                 document.getElementById('admin-dashboard-view').classList.add('hidden');
-            } else {
-                const nick = user.displayName || user.email.split('@')[0];
-                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald shrink-0';
-                navLabel.textContent = isOwner ? 'Panel' : nick;
-                document.getElementById('auth-modal-title').textContent = isOwner ? 'Panel' : 'Mi cuenta';
-                logoutBtn.classList.remove('hidden');
-                document.getElementById('auth-login-view').classList.add('hidden');
-                document.getElementById('member-profile-view').classList.toggle('hidden', isOwner);
-                document.getElementById('admin-dashboard-view').classList.toggle('hidden', !isOwner);
-                document.getElementById('profile-name').textContent = nick;
-                document.getElementById('profile-email').textContent = user.email;
-                document.getElementById('profile-name-input').value = nick;
-                const reqUser = document.getElementById('req-user');
-                if (reqUser && !reqUser.value) reqUser.value = nick;
-                renderMySubmissions();
-                if (isOwner) loadDraft();
+                return;
             }
-            subscribeActivityIfOwner();
-            if (activeGameId && !document.getElementById('game-modal').classList.contains('hidden')) openGameModal(activeGameId, activeSource);
-        });
 
-        onSnapshot(gamesCol, snap => {
-            allGames = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderHomeGrid(); renderTopGames(); renderGames(); renderAdminGames();
-            if (currentView === 'saved') renderSavedGrid();
-            const match = location.hash.match(/^#juego=(.+)$/);
-            if (match && allGames.some(g => g.id === match[1])) openGameModal(match[1], 'games');
-        });
+            document.body.classList.remove('overflow-hidden');
+            gate.classList.add('hidden');
 
-        onSnapshot(submissionsCol, snap => {
-            allSubmissions = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            renderCommunityAndLeaderboard(); renderMySubmissions(); renderAdminCommunity();
-        });
+            const nick = user.displayName || user.email.split('@')[0];
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald shrink-0';
+            navLabel.textContent = isOwner ? 'Panel' : nick;
+            document.getElementById('auth-modal-title').textContent = isOwner ? 'Panel' : 'Mi cuenta';
+            logoutBtn.classList.remove('hidden');
+            document.getElementById('member-profile-view').classList.toggle('hidden', isOwner);
+            document.getElementById('admin-dashboard-view').classList.toggle('hidden', !isOwner);
+            document.getElementById('profile-name').textContent = nick;
+            document.getElementById('profile-email').textContent = user.email;
+            document.getElementById('profile-name-input').value = nick;
+            const reqUser = document.getElementById('req-user');
+            if (reqUser && !reqUser.value) reqUser.value = nick;
+            renderMySubmissions();
+            if (isOwner) loadDraft();
 
-        onSnapshot(requestsCol, snap => {
-            allRequests = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            renderAdminRequests();
-        }, () => {});
+            teardownAllListeners();
+            unsubscribeGames = onSnapshot(gamesCol, snap => {
+                allGames = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderHomeGrid(); renderTopGames(); renderGames(); renderAdminGames();
+                if (currentView === 'saved') renderSavedGrid();
+                const match = location.hash.match(/^#juego=(.+)$/);
+                if (match && allGames.some(g => g.id === match[1])) openGameModal(match[1], 'games');
+            });
+            unsubscribeSubmissions = onSnapshot(submissionsCol, snap => {
+                allSubmissions = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderCommunityAndLeaderboard(); renderMySubmissions(); renderAdminCommunity();
+            });
+            if (isOwner) {
+                unsubscribeRequests = onSnapshot(requestsCol, snap => {
+                    allRequests = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    renderAdminRequests();
+                }, () => {});
+                unsubscribeActivity = onSnapshot(query(activityCol, limit(120)), snap => {
+                    allActivity = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    renderAdminActivity();
+                }, () => { allActivity = []; renderAdminActivity(); });
+            }
+        });
 
         const initialHash = location.hash.replace(/^#/, '');
         if (VIEW_ORDER.includes(initialHash)) setView(initialHash, false);
